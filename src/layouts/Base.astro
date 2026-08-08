@@ -1,0 +1,92 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'PJ Canteen — Pandit Ji Ki Canteen',
+  description = 'Pandit Ji Ki Canteen',
+} = Astro.props;
+
+/**
+ * Type: Cabinet Grotesk (display) + General Sans (body) via Fontshare CDN.
+ * If neither licensed fonts (GT Walsheim Pro / Mabry Pro) nor this CDN is
+ * reachable, swap the --font-* stacks below for a system sans
+ * (e.g. -apple-system, Poppins, sans-serif) — everything still renders.
+ */
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&f[]=general-sans@400,500,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style is:global>
+      :root {
+        --font-display: "Cabinet Grotesk", "Poppins", -apple-system,
+          "Segoe UI", Arial, sans-serif;
+        --font-body: "General Sans", "Poppins", -apple-system, "Segoe UI",
+          Arial, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: var(--font-body);
+        margin: 0;
+        background:
+          radial-gradient(1200px 700px at 15% 10%, #46342a 0%, transparent 60%),
+          radial-gradient(1000px 600px at 85% 90%, #2f4353 0%, transparent 55%),
+          linear-gradient(160deg, #181c23 0%, #101318 55%, #0c0e12 100%);
+      }
+
+      .stage {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      /* Continuous flow — sections run into one another edge-to-edge. */
+      .panel {
+        width: 100%;
+      }
+
+      /* The one recurring typographic device: tracked-uppercase labels. */
+      .eyebrow {
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        opacity: 0.92;
+      }
+    </style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Logs
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# GStack local state
+.gstack/
+
+# Raw source photos — original shots live outside the built site.
+# The cleaned, ready-to-ship dish assets DO belong in the repo under
+# public/assets/, so they are intentionally not ignored.
+samosa-removebg-preview.png
+be35e64c-082c-4e82-8d9b-7d822e431356.jpg
+be35e64c-082c-4e82-8d9b-7d822e431356-removebg-preview.png
+
+# Marketing/brand reference material staged for later.
+resources_not_for_now/

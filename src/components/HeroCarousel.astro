@@ -1,0 +1,114 @@
+---
+import DishCard from './DishCard.astro';
+import { dishes } from '../data/dishes';
+
+const links = {
+  menu: '#menu',
+  order: '#menu',
+  timings: '#legacy',
+  contact: '#contact',
+  cta: '#menu',
+};
+---
+
+<div class="carousel" data-carousel style="--copy:#FFF6E9;">
+  {dishes.map((dish) => (
+    <DishCard dish={dish} links={links} slide />
+  ))}
+
+  <div class="carousel__dots" data-carousel-dots role="tablist" aria-label="Dish carousel">
+    {dishes.map((_, i) => (
+      <button
+        type="button"
+        class:list={[
+          'carousel__dot',
+          { 'carousel__dot--active': i === 0 },
+        ]}
+        data-carousel-dot={i}
+        aria-label={`Show dish ${i + 1}: ${dishes[i].name}`}
+        aria-selected={i === 0}
+      ></button>
+    ))}
+  </div>
+</div>
+
+<style>
+  .carousel {
+    position: relative;
+    width: 100%;
+  }
+
+  .carousel__dots {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 24px;
+    z-index: 5;
+    display: flex;
+    gap: 10px;
+  }
+
+  .carousel__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--copy);
+    opacity: 0.4;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  .carousel__dot--active {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+
+  .carousel__dot:focus-visible {
+    outline: 3px dashed var(--copy);
+    outline-offset: 3px;
+  }
+</style>
+
+<script>
+  const rootDom = document.querySelector('[data-carousel]');
+  if (rootDom) {
+    const cards = Array.from(rootDom.querySelectorAll('[data-pj-card]'));
+    const dots = Array.from(rootDom.querySelectorAll('[data-carousel-dot]'));
+    let active = 0;
+
+    const show = (i) => {
+      active = (i + cards.length) % cards.length;
+      cards.forEach((card, idx) => {
+        const hidden = idx !== active;
+        card.style.display = hidden ? 'none' : '';
+        card.setAttribute('aria-hidden', String(hidden));
+      });
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('carousel__dot--active', idx === active);
+        dot.setAttribute('aria-selected', String(idx === active));
+      });
+    };
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => show(idx));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key !== 'ArrowLeft' &&
+        e.key !== 'ArrowRight'
+      ) {
+        return;
+      }
+      // Respect focus inside an input (quantity stepper buttons).
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      e.preventDefault();
+      show(e.key === 'ArrowLeft' ? active - 1 : active + 1);
+    });
+
+    show(0);
+  }
+</script>

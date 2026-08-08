@@ -1,0 +1,122 @@
+---
+// Photos not available yet — grid is built with placeholder tiles.
+// Real names/roles/photos will replace these cells in place.
+const tileCount = 8;
+---
+
+<section class="panel staff" id="staff" style="--bg:#FFF6E9; --copy:#211A14; --muted:rgba(33,26,20,0.55); --frame:rgba(33,26,20,0.15);">
+  <div class="staff__inner">
+    <p class="eyebrow staff__eyebrow">The People Behind It</p>
+    <h2 class="staff__heading">Sixteen hands, one counter</h2>
+
+    <ul class="staff__grid">
+      {Array.from({ length: tileCount }).map(() => (
+        <li class="staff__tile">
+          <div class="staff__photo" aria-hidden="true">
+            <span class="staff__photo-t">photo</span>
+          </div>
+          <div class="staff__meta">
+            <span class="staff__name">Name goes here</span>
+            <span class="staff__role">role · coming soon</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <p class="staff__foot">Portraits and stories being gathered — nothing invented.</p>
+  </div>
+</section>
+
+<style>
+  .staff {
+    background: var(--bg);
+    color: var(--copy);
+    padding: 80px 48px;
+  }
+
+  .staff__inner {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .staff__eyebrow {
+    color: var(--muted);
+  }
+
+  .staff__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(30px, 4vw, 50px);
+    letter-spacing: -0.01em;
+    margin: 10px 0 36px;
+  }
+
+  .staff__grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 24px;
+  }
+
+  .staff__tile {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .staff__photo {
+    aspect-ratio: 1;
+    border-radius: 14px;
+    border: 2px dashed var(--frame);
+    background:
+      repeating-linear-gradient(45deg, rgba(33,26,20,0.03) 0 1px, transparent 1px 14px),
+      rgba(33,26,20,0.02);
+    display: grid;
+    place-items: center;
+  }
+
+  .staff__photo-t {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .staff__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .staff__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .staff__role {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .staff__foot {
+    margin-top: 32px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  @media (max-width: 640px) {
+    .staff {
+      padding: 56px 24px;
+    }
+  }
+</style>

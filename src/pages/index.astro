@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroCarousel from '../components/HeroCarousel.astro';
+import Legacy from '../components/sections/Legacy.astro';
+import ThenNow from '../components/sections/ThenNow.astro';
+import Staff from '../components/sections/Staff.astro';
+import Menu from '../components/sections/Menu.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import Footer from '../components/sections/Footer.astro';
+---
+
+<Base
+  title="PJ Canteen — Pandit Ji Ki Canteen"
+  description="PJ Canteen — Pandit Ji Ki Canteen, since 1954. Meetha samosa, cutting chai, and seventy years of feeding this campus."
+>
+  <main class="stage">
+    <HeroCarousel />
+    <Legacy />
+    <ThenNow />
+    <Staff />
+    <Menu />
+    <Gallery />
+    <Footer />
+  </main>
+</Base>
