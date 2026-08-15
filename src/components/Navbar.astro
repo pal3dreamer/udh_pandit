@@ -94,6 +94,8 @@ const anchor = (id) => (pathname === '/' ? `#${id}` : `/#${id}`);
   .nav-link:hover, .nav-link.is-active { color: var(--red); border-bottom-color: var(--green); }
 
   .navbar-toggler {
+    position: relative;
+    z-index: 1050;
     display: flex;
     flex-direction: column;
     justify-content: center;
