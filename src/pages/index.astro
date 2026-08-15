@@ -1,25 +1,571 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroCarousel from '../components/HeroCarousel.astro';
-import Legacy from '../components/sections/Legacy.astro';
-import ThenNow from '../components/sections/ThenNow.astro';
-import Staff from '../components/sections/Staff.astro';
-import Menu from '../components/sections/Menu.astro';
-import Gallery from '../components/sections/Gallery.astro';
-import Footer from '../components/sections/Footer.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const steps = [
+  { speed: '1000ms', icon: '/assets/ref/steps-ghee.png', alt: 'ghee', title: 'Serving since 1954 - longer than most alumni have been alive' },
+  { speed: '800ms', icon: '/assets/ref/steps-brass.png', alt: 'brass', title: 'Student-priced meals - no bill shock ever' },
+  { speed: '1200ms', icon: '/assets/ref/steps-wheat.png', alt: 'wheat', title: 'Meetha Samosa that started in 1975 - a campus legend' },
+  { speed: '400ms', icon: '/assets/ref/steps-water.png', alt: 'water', title: 'Open from early morning till late evening, every day' },
+  { speed: '1600ms', icon: '/assets/ref/steps-salt.png', alt: 'rock salt', title: 'The adda where papers were planned, debates were argued' },
+];
 ---
 
 <Base
-  title="PJ Canteen — Pandit Ji Ki Canteen"
-  description="PJ Canteen — Pandit Ji Ki Canteen, since 1954. Meetha samosa, cutting chai, and seventy years of feeding this campus."
+  title="Pandit Ji Ki Canteen | A Corner of DU History Since 1954"
+  description="Pandit Ji Ki Canteen, near Gwyer Hall on DU North Campus, feeding Delhi University since 1954."
 >
-  <main class="stage">
-    <HeroCarousel />
-    <Legacy />
-    <ThenNow />
-    <Staff />
-    <Menu />
-    <Gallery />
-    <Footer />
+  <Navbar />
+
+  <main>
+    <section id="home" class="banner">
+      <img class="hero-img" src="/assets/hero_left.png" alt="Pandit Ji Ki Canteen illustration" loading="eager" />
+      <div class="hero-quote-wrap" data-reveal>
+        <blockquote class="hero-quote">
+          <span class="quote-mark quote-mark-open" aria-hidden="true">&ldquo;</span>
+          Yahan ka samosa<br />tumse zyada senior hai.<span class="quote-mark" aria-hidden="true">&rdquo;</span>
+        </blockquote>
+        <p class="quote-attribution">&mdash; Pandit Ji&rsquo;s Canteen, Est. 1954</p>
+      </div>
+    </section>
+
+    <section class="section about-us section-skew-before" id="about-us">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-content" data-reveal="left">
+            <h1 class="section-title">About us</h1>
+            <p>
+              In 1954 a small counter opened near Gwyer Hall on the North Campus of the University of Delhi.
+              Tea, biscuits, a few snacks and an affordable place to sit - it soon became the adda where
+              papers were planned, debates were argued and one more cutting chai was ordered.
+            </p>
+            <p>
+              Generations of students, professors, scholars and alumni have made the corner part of their
+              daily route. Meetha Samosa arrived in 1975 and became the sweet ritual remembered across campus,
+              and the menu has since grown to paranthas, chowmein, maggi, dosa and cold coffee.
+            </p>
+            <p>
+              Today Pandit Ji&rsquo;s Canteen still runs on a familiar taste and a familiar face -
+              open daily from morning until late evening.
+            </p>
+          </div>
+          <div class="about-img" data-reveal="right">
+            <img class="img-fluid" src="/assets/rickshaw.png" alt="Pandit Ji Ki Canteen at the corner" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dhaba-menu section-skew-before section-skew-after" id="dhaba-menu">
+      <div class="container">
+        <div class="menu-grid">
+          <div class="menu-item-img" data-reveal="zoom">
+            <img
+              class="img-fluid rounded-circle menu-food"
+              src="/assets/chowmein.jpeg"
+              loading="lazy"
+              alt="chowmein"
+            />
+            <img
+              class="img-fluid rounded-circle menu-samosa"
+              src="/assets/samosa-sweet.jpg"
+              loading="lazy"
+              alt="meetha samosa"
+            />
+            <img
+              class="img-fluid rounded-circle menu-tea"
+              src="/assets/chai.jpeg"
+              loading="lazy"
+              alt="cutting chai"
+            />
+          </div>
+
+          <div class="menu-copy" data-reveal="up">
+            <h1 class="section-title">explore menu</h1>
+            <p class="menu-lead">
+              From the first cutting chai of the morning to the meetha samosa ritual that has lasted over
+              half a century - a small counter, a long menu of campus favourites. Paranthas, chowmein,
+              maggi, dosa and cold coffee, priced for students and made at the counter.
+            </p>
+            <a class="glass-btn glass-btn-left" href="/menu/">view menu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section history section-skew-after" id="history">
+      <div class="container">
+        <div class="history-grid">
+          <div class="steps-row" data-reveal="up">
+            <svg class="steps-curve" viewBox="0 0 1000 60" preserveAspectRatio="none">
+              <path d="M0,30 C83,0 83,0 166,30 C250,60 250,60 333,30 C416,0 416,0 500,30 C583,60 583,60 666,30 C750,0 750,0 833,30 C916,60 916,60 1000,30" />
+            </svg>
+            {steps.map((step) => (
+              <div class="step">
+                <div class="step-inner">
+                  <img class="step-icon" src={step.icon} style={`--speed:${step.speed}`} loading="lazy" alt={step.alt} />
+                  <p class="step-heading">{step.title}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="horn">
+            <img class="horn-img" src="/assets/ref/horn-poster.png" alt="Pandit Ji Ki Canteen" loading="lazy" />
+            <h4 class="horn-kicker">this is what makes</h4>
+            <h3 class="horn-name">pandit ji&rsquo;s canteen</h3>
+            <h6 class="horn-sub">so different from others</h6>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact bg-red" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-form-col" data-reveal="left">
+            <h1 class="main-heading">
+              Get in touch
+              <svg class="plane-icon" viewBox="0 0 512 512" width="34" height="34" aria-hidden="true"><path d="M476 3.2L12.5 270.6c-18.1 10.4-15.8 35.6 2.2 43.2L121 358.4l287.3-253.2c5.5-4.9 13.3 2.6 8.6 8.3L176 407h80.6c17.3 0 32.8-13.1 34.7-32.1L497.7 25.3c3.7-14.6-9.4-28.2-21.7-22.1zM0 448h512v64H0v-64z" fill="currentColor"/></svg>
+            </h1>
+
+            <form class="contact-form" data-contact-form action="/" method="post" novalidate>
+              <div class="form-field">
+                <input id="fullname" class="form-control" type="text" name="fullname" placeholder="Full Name" autocomplete="name" />
+                <span class="focus-border" aria-hidden="true"></span>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <input id="email" class="form-control" type="email" name="email" placeholder="Email ID*" autocomplete="email" required />
+                  <span class="focus-border" aria-hidden="true"></span>
+                </div>
+                <div class="form-field">
+                  <input id="phone_no" class="form-control" type="tel" name="phone_no" placeholder="Contact No*" autocomplete="tel" required />
+                  <span class="focus-border" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="form-field">
+                <textarea id="message" class="form-control" name="message" rows="3" placeholder="Message"></textarea>
+                <span class="focus-border" aria-hidden="true"></span>
+              </div>
+              <div class="form-submit">
+                <button class="send-btn" type="submit">Send</button>
+                <p class="form-status" data-form-status hidden>Thanks! Your message is on its way.</p>
+              </div>
+            </form>
+          </div>
+
+          <div class="contact-map" data-reveal="right">
+            <iframe
+              title="Map to Pandit Ji Ki Canteen, Gwyer Hall, DU North Campus"
+              src="https://www.google.com/maps?q=Gwyer+Hall,+University+of+Delhi,+New+Delhi&output=embed"
+              width="100%"
+              height="500"
+              style="border: 0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <Footer />
 </Base>
+
+<style>
+  /* ============ Banner ============ */
+  .banner {
+    position: relative;
+    overflow: hidden;
+    background: var(--banner);
+    height: 100vh;
+  }
+  .hero-img {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 90%;
+    max-height: 90vh;
+    object-fit: contain;
+    object-position: left bottom;
+  }
+
+  @media (max-width: 576px) {
+    .banner { height: 100vh; }
+    .hero-img { height: 70%; width: 100%; object-position: left bottom; }
+  }
+
+  /* ============ Quote ============ */
+  .hero-quote-wrap {
+    position: absolute;
+    right: clamp(24px, 6vw, 100px);
+    bottom: 18%;
+    z-index: 3;
+    max-width: 480px;
+  }
+  .hero-quote {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-family: var(--times);
+    font-size: clamp(32px, 4.2vw, 54px);
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--black);
+  }
+  .quote-mark {
+    font-size: 1em;
+    font-style: normal;
+    color: var(--gold);
+    opacity: 0.65;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .quote-mark-open {
+    position: absolute;
+    top: -0.25em;
+    left: -0.12em;
+    font-size: 1.5em;
+  }
+  .quote-attribution {
+    margin-top: 18px;
+    font-family: var(--font);
+    font-size: clamp(12px, 1.1vw, 14px);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+
+  @media (max-width: 576px) {
+    .hero-quote-wrap {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      padding: 40px 20px 20px;
+      max-width: none;
+    }
+  }
+
+  /* ============ Section skew strips ============ */
+  .section-skew-before::before,
+  .section-skew-after::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 60px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .section-skew-before::before {
+    top: 0;
+    background: inherit;
+  }
+  .section-skew-after::after {
+    bottom: -30px;
+    background: inherit;
+    transform: skewY(-1.5deg);
+  }
+
+  /* ============ About ============ */
+  .about-us {
+    background: var(--linen);
+  }
+  .about-us .container { padding: 48px 0; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 50% 41.67%;
+    column-gap: 8.33%;
+    align-items: center;
+  }
+  .section-title {
+    font-size: clamp(30px, 4vw, 44px);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .about-content p {
+    margin-bottom: 18px;
+    font-size: 1rem;
+    line-height: 1.75;
+    max-width: 62ch;
+  }
+  .about-img img { width: 100%; }
+
+  /* ============ Dhaba menu ============ */
+  .dhaba-menu {
+    background: var(--green);
+    color: var(--white);
+  }
+  .dhaba-menu .container { padding: 48px 0; }
+  .dhaba-menu .section-title { color: var(--white); margin-bottom: 48px; }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 58.33% 33.33%;
+    column-gap: 8.33%;
+    align-items: center;
+  }
+  .menu-item-img { position: relative; min-height: 323px; }
+  .menu-food {
+    position: relative;
+    margin-top: 3%;
+    left: 33%;
+    z-index: 4;
+    width: 40%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 0 8px rgba(147, 189, 87, 0.2);
+  }
+  .menu-samosa {
+    position: absolute;
+    top: 16%;
+    left: 0;
+    z-index: 6;
+    width: 45%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 0 8px rgba(147, 189, 87, 0.2);
+  }
+  .menu-tea {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    width: 35%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 0 8px rgba(147, 189, 87, 0.2);
+  }
+  .menu-copy { text-align: left; }
+  .menu-lead {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 48ch;
+    margin-bottom: 48px;
+  }
+
+  .glass-btn {
+    position: relative;
+    display: inline-block;
+    margin-top: 48px;
+    padding: 0.375rem 2rem;
+    background: var(--white);
+    color: var(--green-dark);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    border: 1px solid var(--white);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .glass-btn:hover { background: var(--red); color: var(--gold); border-color: var(--red); }
+  .glass-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: -33px;
+    width: 50px;
+    height: 96px;
+    background: url('/assets/ref/glass-btn-swirl.gif') center / cover no-repeat;
+    pointer-events: none;
+  }
+
+  /* ============ History / Why us ============ */
+  .history {
+    background: var(--white);
+  }
+  .history .container { padding: 48px 0; }
+  .history-grid {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 30px;
+    align-items: end;
+  }
+  .steps-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    align-items: start;
+    padding-top: 0;
+  }
+  .steps-curve {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    transform: translateY(-50%);
+    z-index: 0;
+  }
+  .steps-curve path {
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 3;
+    stroke-dasharray: 8 6;
+  }
+  .step { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .step-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    padding: 0 6px;
+    text-align: center;
+  }
+  .step-heading {
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 600;
+    max-width: 16ch;
+  }
+  .step-icon {
+    width: clamp(44px, 4.6vw, 66px);
+    animation: mini-rotation var(--speed, 1000ms) linear infinite;
+  }
+  @keyframes mini-rotation {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(-5deg); }
+    100% { transform: rotate(0deg); }
+  }
+  @media (min-width: 1024px) {
+    .step::after { border-width: 5px; }
+  }
+
+  .horn { text-align: center; text-transform: uppercase; }
+  .horn-img {
+    width: min(80%, 260px);
+    margin-inline: auto;
+    border-radius: 50%;
+  }
+  .horn-kicker { font-size: 1rem; font-weight: 600; margin-top: 18px; }
+  .horn-name { font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 700; color: var(--red); }
+  .horn-sub { font-size: 0.95rem; font-weight: 600; }
+
+  /* ============ Contact ============ */
+  .contact { background: var(--green); color: var(--white); padding: 50px 0; }
+  .bg-red { background-color: var(--green) !important; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+  }
+  .main-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(30px, 4vw, 44px);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .plane-icon { flex: 0 0 auto; }
+
+  .contact-form { display: grid; gap: 22px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .form-field { position: relative; }
+  .form-control {
+    width: 100%;
+    padding: 12px 0;
+    border: 0;
+    border-bottom: 2px solid #f8f7f4;
+    border-radius: 0;
+    background: transparent;
+    color: var(--white);
+    font-size: 1rem;
+    text-transform: capitalize;
+    outline: none;
+  }
+  .form-control::placeholder { color: var(--white); opacity: 1; }
+  .form-control:focus { border-bottom-color: var(--gold); }
+  .focus-border {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .form-field:focus-within .focus-border { transform: scaleX(1); }
+  .form-submit {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    justify-content: flex-end;
+  }
+  .send-btn {
+    padding: 0.6rem 2.4rem;
+    border: 1px solid var(--white);
+    background: var(--white);
+    color: var(--green-dark);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .send-btn:hover { background: var(--red); color: var(--gold); border-color: var(--red); }
+  .form-status { font-weight: 600; color: var(--gold); }
+
+  .contact-map {
+    border: 5px solid var(--gold);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+  .contact-map iframe { display: block; width: 100%; height: 500px; }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 1023px) {
+    .section-skew-before::before, .section-skew-after::after { display: none; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .menu-item-img { min-height: 300px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .history-grid { grid-template-columns: 1fr; }
+    .steps-row { grid-template-columns: repeat(3, 1fr); row-gap: 40px; min-height: 0; }
+    .horn { margin-top: 40px; }
+  }
+  @media (max-width: 640px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .menu-item-img { min-height: 220px; }
+    .steps-row { grid-template-columns: repeat(2, 1fr); row-gap: 44px; }
+    .step:nth-child(5) { display: none; }
+    .form-row { grid-template-columns: 1fr; gap: 20px; }
+    .contact-map iframe { height: 340px; }
+  }
+</style>
+
+<script is:inline>
+  document.querySelectorAll('[data-contact-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = form.querySelector('#email');
+      const phone = form.querySelector('#phone_no');
+      if (!email?.checkValidity() || !phone?.checkValidity()) {
+        email?.reportValidity?.();
+        phone?.reportValidity?.();
+        return;
+      }
+      const status = form.querySelector('[data-form-status]');
+      if (status) {
+        status.hidden = false;
+        form.reset();
+      }
+    });
+  });
+</script>

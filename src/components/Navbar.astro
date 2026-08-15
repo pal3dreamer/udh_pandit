@@ -1,0 +1,172 @@
+---
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isMenu = pathname === '/menu';
+const isGallery = pathname === '/gallery';
+const anchor = (id) => (pathname === '/' ? `#${id}` : `/#${id}`);
+---
+
+<header class="site-header" data-header>
+  <nav class="navbar" id="scrollspy-nav" aria-label="Primary navigation">
+    <div class="container-fluid navbar-wrap">
+      <a class="navbar-brand" href="/">
+        <img class="navbar-logo" src="/assets/logo.png" alt="" width="64" height="64" />
+        <span class="navbar-name">Pandit Ji&rsquo;s<br />Canteen</span>
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="main-nav"
+        aria-label="Toggle navigation"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="navbar-collapse" id="main-nav" data-nav-menu>
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href={anchor('about-us')}>about us</a></li>
+          <li class="nav-item"><a class:list={['nav-link', isMenu && 'is-active']} href="/menu/">menu</a></li>
+          <li class="nav-item"><a class="nav-link" href={anchor('history')}>why us</a></li>
+          <li class="nav-item"><a class:list={['nav-link', isGallery && 'is-active']} href="/gallery/">gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href={anchor('contact')}>contact us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 1050; }
+  .navbar {
+    background: var(--white);
+    box-shadow: 0 5px 5px rgba(0, 0, 0, 0.3);
+    padding: 9px 0;
+  }
+  .navbar-wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+  .container-fluid { max-width: 100%; padding-inline: 15px; }
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .navbar-logo {
+    width: auto;
+    height: clamp(58px, 6vw, 66px);
+    object-fit: contain;
+  }
+  .navbar-name {
+    font-family: var(--display);
+    font-size: clamp(14px, 1.6vw, 18px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .navbar-nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
+  .nav-link {
+    display: inline-block;
+    padding: 6px 2px;
+    color: var(--black);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+  }
+  .nav-link:hover, .nav-link.is-active { color: var(--green); }
+
+  .navbar-toggler { display: none; }
+
+  /* sticky state keeps the white bar always present */
+  .site-header.is-sticky .navbar {
+    background: var(--white);
+    padding-block: 8px;
+  }
+
+  @media (min-width: 1024px) { .nav-link { font-size: 1.05rem; } }
+  @media (min-width: 1440px) { .nav-link { font-size: 1.1rem; } }
+
+  @media (max-width: 991px) {
+    .site-header { position: sticky; }
+    .navbar { background: var(--white); }
+    .navbar-logo { height: 52px; }
+    .navbar-name { font-size: 12px; }
+
+    .navbar-toggler {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 42px;
+      height: 42px;
+      padding: 10px;
+      border: 1px solid var(--red);
+      background: transparent;
+    }
+    .navbar-toggler span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--red);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .navbar-toggler.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .navbar-toggler.is-open span:nth-child(2) { opacity: 0; }
+    .navbar-toggler.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .navbar-collapse {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+      padding: 8px 24px 20px;
+    }
+    .navbar-collapse.is-open { display: block; }
+    .navbar-nav { flex-direction: column; align-items: stretch; gap: 0; }
+    .nav-link { padding: 14px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.1); font-size: 1.05rem; }
+  }
+</style>
+
+<script is:inline>
+  const header = document.querySelector('[data-header]');
+  const toggle = document.querySelector('[data-nav-toggle]');
+  const menu = document.querySelector('[data-nav-menu]');
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+
+  const onScroll = () => {
+    header?.classList.toggle('is-sticky', window.scrollY > 110);
+    const anchorLinks = navLinks.filter((a) => a.getAttribute('href')?.startsWith('#'));
+    if (anchorLinks.length) {
+      const pos = window.scrollY + 120;
+      let current = '';
+      for (const section of Array.from(document.querySelectorAll('section[id]'))) {
+        if (section.offsetTop <= pos) current = section.id;
+      }
+      anchorLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${current}`));
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  toggle?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('is-open') ?? false;
+    toggle.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  navLinks.forEach((a) => a.addEventListener('click', () => {
+    menu?.classList.remove('is-open');
+    toggle?.classList.remove('is-open');
+    toggle?.setAttribute('aria-expanded', 'false');
+  }));
+</script>

@@ -1,0 +1,276 @@
+---
+import Base from '../layouts/Base.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const gallery = [
+  { label: 'Photo 2', src: '/assets/photos/2.jpeg', title: 'Photo 2' },
+  { label: 'Photo 3', src: '/assets/photos/3.jpeg', title: 'Photo 3' },
+  { label: 'Photo 4', src: '/assets/photos/4.jpeg', title: 'Photo 4' },
+  { label: 'Photo 5', src: '/assets/photos/5.jpeg', title: 'Photo 5' },
+  { label: 'Photo 7', src: '/assets/photos/7.jpeg', title: 'Photo 7' },
+  { label: 'Photo 8', src: '/assets/photos/8.jpeg', title: 'Photo 8' },
+  { label: 'Photo 10', src: '/assets/photos/10.jpeg', title: 'Photo 10' },
+  { label: 'Photo 12', src: '/assets/photos/12.jpeg', title: 'Photo 12' },
+  { label: 'Photo 14', src: '/assets/photos/14.jpeg', title: 'Photo 14' },
+  { label: 'Photo 15', src: '/assets/photos/15.jpeg', title: 'Photo 15' },
+  { label: 'Photo 16', src: '/assets/photos/16.jpeg', title: 'Photo 16' },
+  { label: 'WhatsApp 1', src: '/assets/photos/wa-1.jpeg', title: 'WhatsApp 1' },
+  { label: 'WhatsApp 2', src: '/assets/photos/wa-2.jpeg', title: 'WhatsApp 2' },
+  { label: 'WhatsApp 3', src: '/assets/photos/wa-3.jpeg', title: 'WhatsApp 3' },
+  { label: 'WhatsApp 4', src: '/assets/photos/wa-4.jpeg', title: 'WhatsApp 4' },
+  { label: 'Canteen Wall', src: '/assets/photos/2p.png', title: 'Canteen Wall' },
+  { label: 'Vintage View', src: '/assets/photos/3p.png', title: 'Vintage View' },
+];
+---
+
+<Base
+  title="Gallery | Pandit Ji Ki Canteen"
+  description="Visual tour of Pandit Ji Ki Canteen, Delhi University North Campus. Take a look at the ambience, food, and cultural decor since 1954."
+>
+  <Navbar />
+
+  <main class="gallery-page">
+    <section class="gallery-hero">
+      <div class="gallery-hero-overlay"></div>
+      <div class="gallery-hero-content">
+        <h1 class="gallery-heading">Gallery</h1>
+      </div>
+    </section>
+
+    <section class="gallery-grid-section">
+      <div class="gallery-container">
+        <div class="gallery-grid">
+          {gallery.map((item) => (
+            <div class="gallery-item">
+              <a href={item.src} class="gallery-link" data-gallery-lightbox>
+                <img src={item.src} alt={item.label} class="gallery-img" loading="lazy" />
+                <div class="gallery-overlay">
+                  <span class="gallery-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      <line x1="11" y1="8" x2="11" y2="14"></line>
+                      <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+  </div>
+
+  <Footer />
+</Base>
+
+<style>
+  .gallery-page {
+    min-height: 100vh;
+    background: var(--linen);
+  }
+
+  .gallery-hero {
+    position: relative;
+    height: 340px;
+    background: url('/assets/photos/wa-1.jpeg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gallery-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .gallery-hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .gallery-heading {
+    font-family: var(--display);
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--white);
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+
+  .gallery-grid-section {
+    padding: clamp(40px, 6vw, 80px) 0;
+  }
+
+  .gallery-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0;
+  }
+
+  .gallery-link {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .gallery-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .gallery-link:hover .gallery-img {
+    transform: scale(1.05);
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.5s ease;
+  }
+
+  .gallery-link:hover .gallery-overlay {
+    background: rgba(0, 0, 0, 0.75);
+  }
+
+  .gallery-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(1.1);
+    opacity: 0;
+    transition: all 0.5s ease;
+    color: var(--black);
+  }
+
+  .gallery-link:hover .gallery-icon {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .gallery-icon:hover {
+    background: var(--green);
+    color: var(--white);
+  }
+
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.9);
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+
+  .lightbox.active {
+    display: flex;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 40px;
+    cursor: pointer;
+    line-height: 1;
+    z-index: 10000;
+  }
+
+  .lightbox-img {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+  }
+
+  @media (max-width: 768px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-hero {
+      height: 240px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+</style>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const galleryLinks = document.querySelectorAll('[data-gallery-lightbox]');
+
+  galleryLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const img = link.querySelector('img');
+      if (img && lightbox && lightboxImg) {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+  });
+
+  function closeLightbox() {
+    if (lightbox) {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>

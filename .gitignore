@@ -17,7 +17,7 @@ Thumbs.db
 # GStack local state
 .gstack/
 
-# Raw source photos — original shots live outside the built site.
+# Raw source photos - original shots live outside the built site.
 # The cleaned, ready-to-ship dish assets DO belong in the repo under
 # public/assets/, so they are intentionally not ignored.
 samosa-removebg-preview.png
