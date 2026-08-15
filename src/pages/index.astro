@@ -497,6 +497,105 @@ const steps = [
     .step-icon { width: clamp(44px, 4.6vw, 66px); }
     .contact-map iframe { height: 500px; }
   }
+
+  /* ============ Desktop-only history ============ */
+  html[data-device="desktop"] .history-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 40px);
+    align-items: center;
+  }
+  html[data-device="desktop"] .horn {
+    text-align: left;
+    justify-self: end;
+  }
+  html[data-device="desktop"] .horn-img {
+    margin-inline: 0;
+  }
+  html[data-device="desktop"] .steps-row {
+    width: 100%;
+  }
+
+  /* ============ Desktop-only hero ============ */
+  html[data-device="desktop"] .banner {
+    display: grid;
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 72px);
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 0;
+  }
+  html[data-device="desktop"] .hero-img {
+    position: static;
+    align-self: start;
+    width: 100%;
+    height: auto;
+    max-height: 96vh;
+    object-fit: contain;
+  }
+  html[data-device="desktop"] .hero-quote-wrap {
+    position: static;
+    max-width: 560px;
+    padding: 0 var(--edge) 0 0;
+  }
+
+  /* ============ Desktop-only menu circles ============ */
+  html[data-device="desktop"] .menu-item-img {
+    position: relative;
+    height: clamp(340px, 30vw, 500px);
+    aspect-ratio: auto;
+  }
+  html[data-device="desktop"] .menu-samosa {
+    left: 0;
+    top: 50%;
+    width: 42%;
+    z-index: 1;
+    transform: translateY(-50%);
+  }
+  html[data-device="desktop"] .menu-food {
+    left: 24%;
+    top: 50%;
+    width: 46%;
+    z-index: 2;
+    transform: translateY(-50%);
+  }
+  html[data-device="desktop"] .menu-tea {
+    left: 46%;
+    top: 50%;
+    width: 51%;
+    z-index: 3;
+    transform: translateY(-50%);
+  }
+
+  /* ============ Mobile menu circles ============ */
+  html[data-device="mobile"] .menu-item-img {
+    position: relative;
+    height: clamp(200px, 52vw, 420px);
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  html[data-device="mobile"] .menu-samosa {
+    left: 0;
+    top: 50%;
+    width: 42%;
+    z-index: 1;
+    transform: translateY(-50%);
+  }
+  html[data-device="mobile"] .menu-food {
+    left: 24%;
+    top: 50%;
+    width: 46%;
+    z-index: 2;
+    transform: translateY(-50%);
+  }
+  html[data-device="mobile"] .menu-tea {
+    left: 46%;
+    top: 50%;
+    width: 51%;
+    z-index: 3;
+    transform: translateY(-50%);
+  }
 </style>
 
 <script is:inline>

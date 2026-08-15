@@ -11,8 +11,19 @@ const {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-device="desktop">
   <head>
+    <script is:inline>
+      const setDevice = () => {
+        document.documentElement.setAttribute('data-device', window.innerWidth >= 1024 ? 'desktop' : 'mobile');
+      };
+      setDevice();
+      let deviceResizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(deviceResizeTimer);
+        deviceResizeTimer = setTimeout(setDevice, 150);
+      }, { passive: true });
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />

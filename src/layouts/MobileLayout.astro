@@ -1,0 +1,190 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "PJ Canteen | Pandit Ji's Canteen",
+  description = 'Pandit Ji Ki Canteen, a piece of Delhi University history since 1954.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-device="desktop">
+  <head>
+    <script is:inline>
+      const setDevice = () => {
+        document.documentElement.setAttribute('data-device', window.innerWidth >= 1024 ? 'desktop' : 'mobile');
+      };
+      setDevice();
+      let deviceResizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(deviceResizeTimer);
+        deviceResizeTimer = setTimeout(setDevice, 150);
+      }, { passive: true });
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#980404" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>{title}</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;1,400;1,600&family=Noto+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style is:global>
+      :root {
+        --red: #980404;
+        --red-dark: #7a0303;
+        --maroon: #980404;
+        --linen: #FFFDE1;
+        --cream: #FFFDE1;
+        --sand: #FFFDE1;
+        --banner: #FFFDE1;
+        --gold: #FBE580;
+        --gold-deep: #d4c060;
+        --green: #93BD57;
+        --green-dark: #7a9e45;
+        --orange: #FBE580;
+        --black: #1a1612;
+        --white: #fffefa;
+        --gray: #f5f3ee;
+        --font: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        --display: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        --times: "Bitter", "Georgia", "Times New Roman", serif;
+        --caption: 13px;
+        --body: 16px;
+        --edge: 20px;
+        --shadow: 0 5px 5px rgba(0, 0, 0, 0.3);
+        --safe-top: env(safe-area-inset-top, 0px);
+        --safe-bottom: env(safe-area-inset-bottom, 0px);
+        --safe-left: env(safe-area-inset-left, 0px);
+        --safe-right: env(safe-area-inset-right, 0px);
+      }
+
+      @media (min-width: 768px) {
+        :root { --edge: clamp(24px, 5vw, 76px); }
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        overflow-x: clip;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        min-width: 320px;
+        margin: 0;
+        padding: 0;
+        background: var(--white);
+        color: var(--black);
+        font-family: var(--font);
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      img { display: block; max-width: 100%; height: auto; }
+      a { color: inherit; -webkit-tap-highlight-color: transparent; }
+      button { color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      input, textarea { font: inherit; -webkit-tap-highlight-color: transparent; }
+      h1, h2, h3, h4, h5, h6 { margin: 0; font-family: var(--display); font-weight: 600; line-height: 1.2; }
+      p, figure, figcaption, dl, dd, ol, ul { margin: 0; padding: 0; }
+      ul, ol { list-style: none; }
+      ::selection { background: var(--red); color: var(--gold); }
+      :focus-visible { outline: 2px dashed var(--green); outline-offset: 3px; }
+
+      .container {
+        width: 100%;
+        max-width: 1340px;
+        margin-inline: auto;
+        padding-inline: var(--edge);
+      }
+      .section {
+        position: relative;
+        width: 100%;
+        padding: clamp(32px, 6vw, 60px) 0;
+      }
+      .eyebrow {
+        font-size: var(--caption);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .sticker {
+        display: inline-block;
+        padding: 7px 13px 6px;
+        background: var(--white);
+        border: 1px solid var(--black);
+        font-family: var(--display);
+        font-size: 23px;
+        line-height: 1;
+        text-decoration: none;
+        transition: background-color 0.16s ease, color 0.16s ease;
+      }
+      .sticker:hover, .sticker--active { background: var(--red); color: var(--gold); }
+      .stamp {
+        display: inline-block;
+        color: var(--red);
+        font-family: var(--display);
+        font-weight: 600;
+        line-height: 0.95;
+        text-transform: uppercase;
+      }
+      .stamp--maroon { color: var(--red); }
+      .section-rule { height: 1px; background: var(--black); }
+
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+      [data-reveal="left"] { transform: translateX(-20px); }
+      [data-reveal="right"] { transform: translateX(20px); }
+      [data-reveal="zoom"] { transform: scale(0.95); }
+      [data-reveal].is-visible { opacity: 1; transform: none; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+        [data-reveal] { opacity: 1; transform: none; }
+      }
+
+      @media (min-width: 768px) {
+        :root { --edge: clamp(24px, 5vw, 76px); }
+        .sticker { padding: 7px 13px 6px; font-size: 23px; }
+      }
+
+      /* Touch-friendly tap targets */
+      @media (pointer: coarse) {
+        .nav-link, .flip-btn, .gallery-filter, .send-btn, .news-btn, .glass-btn {
+          min-height: 44px;
+          min-width: 44px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <slot />
+    <script is:inline>
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -5% 0px' },
+  );
+  document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
