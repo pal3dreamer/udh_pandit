@@ -21,11 +21,9 @@ import Footer from '../components/Footer.astro';
     </div>
 
     <div class="magazine-viewport" id="viewport" style="display:none">
-      <div class="container">
+      <div class="magazine-scaler" id="scaler">
         <div class="magazine" id="magazine"></div>
       </div>
-      <div class="previous-button" id="previous-btn"></div>
-      <div class="next-button" id="next-btn"></div>
     </div>
 
     <div class="flip-nav" id="flip-nav" style="display:none">
@@ -40,9 +38,10 @@ import Footer from '../components/Footer.astro';
 <style>
   .menu-flip-page {
     min-height: 100vh;
+    min-height: 100svh;
     background: var(--linen);
-    margin: 0;
-    padding: 0;
+    display: flex;
+    flex-direction: column;
   }
 
   .flipbook-loader {
@@ -75,25 +74,20 @@ import Footer from '../components/Footer.astro';
   }
 
   .magazine-viewport {
-    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
-    width: 100vw;
-    height: 100vh;
+    padding: 10px 0;
   }
 
-  .magazine-viewport .container {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 1190px;
-    height: 842px;
+  .magazine-scaler {
+    transform-origin: center center;
   }
 
   .magazine {
     position: relative;
-    width: 1190px;
-    height: 842px;
     transition: left 0.4s ease;
   }
 
@@ -101,7 +95,7 @@ import Footer from '../components/Footer.astro';
     background-color: var(--white);
     background-size: 100% 100%;
     background-repeat: no-repeat;
-    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    box-shadow: 0 0 20px rgba(0,0,0,0.15);
   }
 
   .magazine .turn-page .gradient {
@@ -112,86 +106,41 @@ import Footer from '../components/Footer.astro';
   }
 
   .magazine .even .gradient {
-    background-image: linear-gradient(to left, rgba(0,0,0,0) 95%, rgba(0,0,0,0.2) 100%);
+    background-image: linear-gradient(to left, rgba(0,0,0,0) 95%, rgba(0,0,0,0.15) 100%);
   }
 
   .magazine .odd .gradient {
-    background-image: linear-gradient(to right, rgba(0,0,0,0) 95%, rgba(0,0,0,0.15) 100%);
-  }
-
-  .magazine-viewport .next-button,
-  .magazine-viewport .previous-button {
-    width: 22px;
-    height: 650px;
-    position: absolute;
-    top: 0;
-    z-index: 10;
-    cursor: pointer;
-  }
-
-  .magazine-viewport .next-button {
-    right: -22px;
-    border-radius: 0 15px 15px 0;
-    background: linear-gradient(to right, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0) 100%);
-  }
-
-  .magazine-viewport .previous-button {
-    left: -22px;
-    border-radius: 15px 0 0 15px;
-    background: linear-gradient(to left, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0) 100%);
-  }
-
-  .magazine-viewport .next-button:hover {
-    background: linear-gradient(to right, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.02) 100%);
-  }
-
-  .magazine-viewport .previous-button:hover {
-    background: linear-gradient(to left, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.02) 100%);
+    background-image: linear-gradient(to right, rgba(0,0,0,0) 95%, rgba(0,0,0,0.1) 100%);
   }
 
   .flip-nav {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 20px;
-    margin-top: 24px;
+    padding: 10px var(--edge) calc(10px + var(--safe-bottom));
   }
 
   .flip-btn {
-    width: 44px; height: 44px;
+    width: 52px; height: 52px;
     display: grid; place-items: center;
     border: 2px solid var(--black);
     background: var(--white);
     color: var(--black);
-    font-size: 20px; font-weight: 700;
+    font-size: 22px; font-weight: 700;
     cursor: pointer;
     transition: background 0.15s, color 0.15s;
+    flex-shrink: 0;
   }
   .flip-btn:hover:not(:disabled) { background: var(--green); color: var(--white); border-color: var(--green); }
   .flip-btn:disabled { opacity: 0.3; cursor: default; }
 
   .flip-counter {
     font-family: var(--times);
-    font-size: 14px;
+    font-size: 16px;
     letter-spacing: 0.1em;
     min-width: 80px;
     text-align: center;
-  }
-
-  @media (max-width: 1250px) {
-    .magazine-viewport .container { width: 900px; height: 636px; }
-    .magazine { width: 900px; height: 636px; }
-  }
-
-  @media (max-width: 960px) {
-    .magazine-viewport .container { width: 600px; height: 424px; }
-    .magazine { width: 600px; height: 424px; }
-  }
-
-  @media (max-width: 660px) {
-    .magazine-viewport .container { width: 340px; height: 240px; }
-    .magazine { width: 340px; height: 240px; }
-    .flip-nav { gap: 14px; }
-    .flip-btn { width: 38px; height: 38px; font-size: 17px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -202,17 +151,47 @@ import Footer from '../components/Footer.astro';
 <script is:inline>
   $(document).ready(function () {
     var PDF_URL = '/assets/pandit-ji-canteen-menu.pdf';
-    var SCALE = 1;
     var magazine = $('#magazine');
+    var scaler = document.getElementById('scaler');
     var loader = document.getElementById('loader');
     var viewport = document.getElementById('viewport');
     var flipNav = document.getElementById('flip-nav');
     var prevBtn = document.getElementById('prev');
     var nextBtn = document.getElementById('next');
     var counter = document.getElementById('counter');
-    var sidePrev = document.getElementById('previous-btn');
-    var sideNext = document.getElementById('next-btn');
     var totalPages = 0;
+
+    var A4_W = 595.5;
+    var A4_H = 842.25;
+    var BOOK_H = 780;
+    var BOOK_W = Math.round(BOOK_H * (A4_W / A4_H) * 2);
+    var SCALE = BOOK_H / A4_H;
+
+    function scaleBook() {
+      var vw = window.innerWidth;
+      var vh = window.innerHeight;
+      var padX = vw < 600 ? 8 : 40;
+      var padY = 10;
+      var availW = vw - padX * 2;
+      var availH = vh - 80;
+      var scaleW = availW / BOOK_W;
+      var scaleH = availH / BOOK_H;
+      var scale = Math.min(scaleW, scaleH, 1.2);
+      scaler.style.transform = 'scale(' + scale + ')';
+    }
+
+    function centerMagazine() {
+      try {
+        var p = magazine.turn('page');
+        var magazineEl = magazine[0];
+        var pageWidth = BOOK_W / 2;
+        if (p <= 1) {
+          magazineEl.style.left = -(pageWidth / 2) + 'px';
+        } else {
+          magazineEl.style.left = '0px';
+        }
+      } catch (e) {}
+    }
 
     function updateNav() {
       try {
@@ -220,20 +199,6 @@ import Footer from '../components/Footer.astro';
         counter.textContent = p + ' / ' + totalPages;
         $(prevBtn).prop('disabled', p <= 1);
         $(nextBtn).prop('disabled', p >= totalPages);
-      } catch (e) {}
-    }
-
-    function centerMagazine() {
-      try {
-        var p = magazine.turn('page');
-        var magazineWidth = magazine.width();
-        var pageWidth = magazineWidth / 2;
-        var magazineEl = magazine[0];
-        if (p <= 1) {
-          magazineEl.style.left = -(pageWidth / 2) + 'px';
-        } else {
-          magazineEl.style.left = '0px';
-        }
       } catch (e) {}
     }
 
@@ -254,7 +219,6 @@ import Footer from '../components/Footer.astro';
         return;
       }
 
-      // Add all PDF pages
       for (var i = 1; i <= totalPages; i++) {
         var page = await pdfDoc.getPage(i);
         var vp = page.getViewport({ scale: SCALE });
@@ -269,7 +233,8 @@ import Footer from '../components/Footer.astro';
         magazine.append(div);
       }
 
-      // Init turn.js
+      magazine.css({ width: BOOK_W, height: BOOK_H });
+
       magazine.turn({
         display: 'double',
         acceleration: true,
@@ -283,6 +248,7 @@ import Footer from '../components/Footer.astro';
 
       updateNav();
       centerMagazine();
+      scaleBook();
       loader.classList.add('hidden');
       viewport.style.display = '';
       flipNav.style.display = '';
@@ -290,13 +256,13 @@ import Footer from '../components/Footer.astro';
 
     $(prevBtn).on('click', function () { magazine.turn('previous'); });
     $(nextBtn).on('click', function () { magazine.turn('next'); });
-    $(sidePrev).on('click', function () { magazine.turn('previous'); });
-    $(sideNext).on('click', function () { magazine.turn('next'); });
 
     $(document).on('keydown', function (e) {
       if (e.keyCode === 37) magazine.turn('previous');
       if (e.keyCode === 39) magazine.turn('next');
     });
+
+    $(window).on('resize', function () { scaleBook(); });
 
     loadAndBuild();
   });

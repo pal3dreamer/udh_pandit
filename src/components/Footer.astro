@@ -54,7 +54,7 @@ const email = 'panditjikicanteen@gmail.com';
 </footer>
 
 <button class="scroll-top" type="button" data-scroll-top aria-label="Back to top">
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
 </button>
 
 <style>
@@ -62,7 +62,7 @@ const email = 'panditjikicanteen@gmail.com';
     position: relative;
     overflow: hidden;
     background: var(--linen);
-    padding: 50px 0;
+    padding: clamp(32px, 6vw, 50px) 0;
   }
   .contact-footer::before {
     content: '';
@@ -72,62 +72,54 @@ const email = 'panditjikicanteen@gmail.com';
     opacity: 0.07;
   }
   .footer-skew {
-    position: absolute;
-    top: -6%;
-    bottom: -6%;
-    left: -5%;
-    width: 34%;
-    background: rgba(251, 229, 128, 0.15);
-    background-image: url('/assets/ref/bg-texture.png');
-    background-size: cover;
-    transform: skewX(15deg);
+    display: none;
   }
   .lemon-chilly {
-    position: absolute;
-    top: 0;
-    left: 3vw;
-    width: clamp(44px, 5vw, 80px);
-    z-index: 2;
+    display: none;
   }
 
   .contact-footer-grid {
     position: relative;
     z-index: 1;
-    display: grid;
-    grid-template-columns: 1fr 1.5fr 1.6fr;
-    gap: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 5vw, 40px);
     align-items: center;
+    text-align: center;
   }
   .footer-brand-col { text-align: center; }
-  .footer-logo { width: clamp(120px, 14vw, 170px); margin-inline: auto; }
-  .footer-address p { font-size: 1.02rem; line-height: 1.8; }
-  .footer-email { margin-top: 14px; }
+  .footer-logo { width: clamp(100px, 25vw, 170px); margin-inline: auto; }
+  .footer-address p { font-size: 0.95rem; line-height: 1.8; }
+  .footer-email { margin-top: 12px; }
   .footer-email a { font-weight: 600; text-decoration: none; }
   .footer-email a:hover { color: var(--red); }
 
-  .footer-news { text-align: center; border-left: 8px solid var(--gold); padding-left: clamp(16px, 2.5vw, 30px); }
-  .kettle-img { width: clamp(90px, 10vw, 130px); margin-inline: auto; }
-  .news-heading { margin-top: 14px; font-weight: 600; text-transform: capitalize; }
-  .news-form { display: flex; margin-top: 16px; }
+  .footer-news { text-align: center; width: 100%; max-width: 400px; }
+  .kettle-img { width: clamp(70px, 18vw, 130px); margin-inline: auto; }
+  .news-heading { margin-top: 12px; font-weight: 600; text-transform: capitalize; font-size: 1rem; }
+  .news-form { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
   .news-input {
-    flex: 1;
-    min-width: 0;
-    padding: 0.9rem 0.8rem;
+    width: 100%;
+    padding: 14px 16px;
     border: 1px solid var(--gold);
     background: var(--white);
     color: var(--black);
     border-radius: 0;
+    font-size: 1rem;
   }
   .news-input::placeholder { color: #777; }
   .news-btn {
-    padding: 0 1.2rem;
+    width: 100%;
+    padding: 14px 1.2rem;
     border: 1px solid var(--green);
     background: var(--green);
     color: var(--white);
+    font-size: 1rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     transition: background-color 0.2s ease, color 0.2s ease;
+    min-height: 48px;
   }
   .news-btn:hover { background: var(--green-dark); }
   .news-status { margin-top: 10px; font-size: 0.85rem; color: var(--red-dark); font-weight: 600; }
@@ -135,27 +127,27 @@ const email = 'panditjikicanteen@gmail.com';
   .footer-bar {
     background: var(--maroon);
     color: var(--white);
-    padding: 18px 0;
+    padding: 16px 0;
     text-align: center;
-    font-size: 15px;
+    font-size: 14px;
   }
   .footer-bar p { opacity: 0.95; }
 
   .scroll-top {
     position: fixed;
-    right: 14px;
-    bottom: 60px;
+    right: 16px;
+    bottom: calc(20px + var(--safe-bottom));
     z-index: 1200;
     display: grid;
     place-items: center;
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
     padding: 0;
     border: 0;
     border-radius: 50%;
     background: var(--green);
     color: var(--white);
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     opacity: 0;
     transform: translateY(12px);
     pointer-events: none;
@@ -176,13 +168,55 @@ const email = 'panditjikicanteen@gmail.com';
     border: 0;
   }
 
-  @media (max-width: 768px) {
-    .contact-footer-grid { grid-template-columns: 1fr; text-align: center; }
-    .footer-address { text-align: center; }
-    .footer-news { border-left: 0; border-top: 8px solid var(--gold); padding-top: 20px; }
-    .footer-skew { display: none; }
-    .lemon-chilly { display: none; }
-    .news-form { max-width: 380px; margin-inline: auto; }
+  @media (min-width: 768px) {
+    .contact-footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr 1.6fr;
+      gap: 30px;
+      text-align: left;
+      align-items: center;
+    }
+    .footer-brand-col { text-align: center; }
+    .footer-address { text-align: left; }
+    .footer-news {
+      text-align: center;
+      border-left: 8px solid var(--gold);
+      border-top: none;
+      padding-left: clamp(16px, 2.5vw, 30px);
+      padding-top: 0;
+    }
+    .footer-skew {
+      display: block;
+      position: absolute;
+      top: -6%;
+      bottom: -6%;
+      left: -5%;
+      width: 34%;
+      background: rgba(251, 229, 128, 0.15);
+      background-image: url('/assets/ref/bg-texture.png');
+      background-size: cover;
+      transform: skewX(15deg);
+    }
+    .lemon-chilly {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 3vw;
+      width: clamp(44px, 5vw, 80px);
+      z-index: 2;
+    }
+    .news-form {
+      flex-direction: row;
+      max-width: 380px;
+      margin-inline: auto;
+      margin-top: 16px;
+    }
+    .news-btn { width: auto; }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-logo { width: clamp(120px, 14vw, 170px); }
+    .footer-address p { font-size: 1.02rem; }
   }
 </style>
 
