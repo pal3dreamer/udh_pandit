@@ -195,19 +195,12 @@ import Footer from '../components/Footer.astro';
     function updateNav() {
       try {
         currentPage = magazine.turn('page');
-        counter.textContent = currentPage + ' / ' + totalPages;
+        var display = currentPage - 1;
+        if (display < 1) display = 1;
+        if (display > totalPages) display = totalPages;
+        counter.textContent = display + ' / ' + totalPages;
         $(prevBtn).prop('disabled', currentPage <= 1);
         $(nextBtn).prop('disabled', currentPage >= totalPages);
-        if (!isMobile()) {
-          var dims = getDims();
-          if (currentPage === 1) {
-            magazineWrap.style.marginLeft = '-' + dims.pageW + 'px';
-          } else {
-            magazineWrap.style.marginLeft = '0px';
-          }
-        } else {
-          magazineWrap.style.marginLeft = '0px';
-        }
       } catch (e) {}
     }
 
@@ -219,6 +212,9 @@ import Footer from '../components/Footer.astro';
       magazine.css({ width: dims.bookW, height: dims.pageH });
       magazineWrap.style.width = dims.bookW + 'px';
       magazineWrap.style.height = dims.pageH + 'px';
+
+      var cover = $('<div />', { 'class': 'even' }).css({ width: dims.pageW, height: dims.pageH }).html('<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--linen);"><span style="font-family:var(--display);font-size:28px;color:var(--green);letter-spacing:0.05em;">Pandit Ji Ki Canteen</span></div>');
+      magazine.append(cover);
 
       for (var i = 0; i < totalPages; i++) {
         var cls = (i % 2 === 0) ? 'odd' : 'even';
