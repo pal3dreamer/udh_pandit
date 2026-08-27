@@ -201,7 +201,7 @@ import Footer from '../components/Footer.astro';
         if (!isMobile()) {
           var dims = getDims();
           if (currentPage === 1) {
-            magazineWrap.style.marginLeft = '-' + (dims.pageW / 2) + 'px';
+            magazineWrap.style.marginLeft = '-' + (dims.pageW * 0.7) + 'px';
           } else {
             magazineWrap.style.marginLeft = '0px';
           }
