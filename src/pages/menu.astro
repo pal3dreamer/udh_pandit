@@ -144,6 +144,11 @@ import Footer from '../components/Footer.astro';
     var counter = document.getElementById('counter');
 
     var flipbook = null;
+    var dims = { pageW: 0, pageH: 0 };
+
+    function isMobile() {
+      return window.innerWidth < 600;
+    }
 
     function getDims() {
       var vw = window.innerWidth;
@@ -168,6 +173,15 @@ import Footer from '../components/Footer.astro';
       counter.textContent = (p + 1) + ' / ' + total;
       prevBtn.disabled = p <= 0;
       nextBtn.disabled = p >= total - 1;
+      if (!isMobile()) {
+        if (p === 0) {
+          flipbookEl.style.marginLeft = '-' + Math.round(dims.pageW * 0.5) + 'px';
+        } else {
+          flipbookEl.style.marginLeft = '0px';
+        }
+      } else {
+        flipbookEl.style.marginLeft = '0px';
+      }
     }
 
     function buildBook() {
@@ -176,7 +190,7 @@ import Footer from '../components/Footer.astro';
         flipbook = null;
       }
 
-      var dims = getDims();
+      dims = getDims();
 
       var freshEl = document.createElement('div');
       freshEl.id = 'flipbook';
