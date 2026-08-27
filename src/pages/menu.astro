@@ -12,7 +12,6 @@ import Footer from '../components/Footer.astro';
 
   <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
   <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/3/turn.min.js"></script>
-  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <main class="menu-flip-page">
     <div class="flipbook-loader" id="loader">
@@ -150,7 +149,6 @@ import Footer from '../components/Footer.astro';
 
 <script is:inline>
   $(document).ready(function () {
-    var PDF_URL = '/assets/pandit-ji-canteen-menu.pdf';
     var magazine = $('#magazine');
     var scaler = document.getElementById('scaler');
     var loader = document.getElementById('loader');
@@ -159,19 +157,32 @@ import Footer from '../components/Footer.astro';
     var prevBtn = document.getElementById('prev');
     var nextBtn = document.getElementById('next');
     var counter = document.getElementById('counter');
-    var totalPages = 0;
+
+    var IMAGES = [
+      '/assets/menu/2.jpg',
+      '/assets/menu/3.jpg',
+      '/assets/menu/4.jpg',
+      '/assets/menu/5.jpg',
+      '/assets/menu/6.jpg',
+      '/assets/menu/7.jpg',
+      '/assets/menu/8.jpg',
+      '/assets/menu/9.jpg',
+      '/assets/menu/10.jpg',
+      '/assets/menu/11.jpg',
+      '/assets/menu/12.jpg',
+      '/assets/menu/13.jpg',
+    ];
+    var totalPages = IMAGES.length;
 
     var A4_W = 595.5;
     var A4_H = 842.25;
     var BOOK_H = 780;
     var BOOK_W = Math.round(BOOK_H * (A4_W / A4_H) * 2);
-    var SCALE = BOOK_H / A4_H;
 
     function scaleBook() {
       var vw = window.innerWidth;
       var vh = window.innerHeight;
       var padX = vw < 600 ? 8 : 40;
-      var padY = 10;
       var availW = vw - padX * 2;
       var availH = vh - 80;
       var scaleW = availW / BOOK_W;
@@ -202,34 +213,12 @@ import Footer from '../components/Footer.astro';
       } catch (e) {}
     }
 
-    function showErr(msg) {
-      loader.querySelector('.loader-text').textContent = msg;
-      loader.querySelector('.loader-spinner').style.display = 'none';
-    }
-
-    var pdfDoc = null;
-
-    async function loadAndBuild() {
-      try {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        pdfDoc = await pdfjsLib.getDocument(PDF_URL).promise;
-        totalPages = pdfDoc.numPages;
-      } catch (e) {
-        showErr('Failed to load PDF: ' + e.message);
-        return;
-      }
-
-      for (var i = 1; i <= totalPages; i++) {
-        var page = await pdfDoc.getPage(i);
-        var vp = page.getViewport({ scale: SCALE });
-        var c = document.createElement('canvas');
-        c.width = vp.width;
-        c.height = vp.height;
-        await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-        var dataUrl = c.toDataURL('image/jpeg', 0.8);
-
+    function buildBook() {
+      for (var i = 0; i < totalPages; i++) {
         var cls = (i % 2 === 0) ? 'odd' : 'even';
-        var div = $('<div />', { 'class': cls }).css('backgroundImage', 'url(' + dataUrl + ')').html('<div class="gradient"></div>');
+        var div = $('<div />', { 'class': cls })
+          .css('backgroundImage', 'url(' + IMAGES[i] + ')')
+          .html('<div class="gradient"></div>');
         magazine.append(div);
       }
 
@@ -264,6 +253,6 @@ import Footer from '../components/Footer.astro';
 
     $(window).on('resize', function () { scaleBook(); });
 
-    loadAndBuild();
+    buildBook();
   });
 </script>

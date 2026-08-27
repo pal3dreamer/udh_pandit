@@ -5,16 +5,6 @@ import Footer from '../components/Footer.astro';
 
 const photo = (label: string, src: string) => ({ label, src, title: label });
 
-const staffRows = [
-  [photo('Staff 1', '/assets/staff/2.png')],
-  [photo('Staff 2', '/assets/staff/3.png'), photo('Staff 3', '/assets/staff/4.png')],
-  [photo('Staff 4', '/assets/staff/5.png'), photo('Staff 5', '/assets/staff/7.png'), photo('Staff 6', '/assets/staff/9.png')],
-  [photo('Staff 7', '/assets/staff/10.png'), photo('Staff 8', '/assets/staff/11.png'), photo('Staff 9', '/assets/staff/12.png'), photo('Staff 10', '/assets/staff/13.png')],
-  [photo('Staff 11', '/assets/staff/14.png'), photo('Staff 12', '/assets/staff/15.png'), photo('Staff 13', '/assets/staff/16.png'), photo('Staff 14', '/assets/staff/17.png')],
-  [photo('Staff 15', '/assets/staff/18.png'), photo('Staff 16', '/assets/staff/19.png'), photo('Staff 17', '/assets/staff/20.png'), photo('Staff 18', '/assets/staff/21.png')],
-  [photo('Staff 19', '/assets/staff/22.png')],
-];
-
 const sections = [
   {
     id: 'food',
@@ -59,7 +49,27 @@ const sections = [
   {
     id: 'staff',
     label: 'Staff',
-    staffRows: true,
+    photos: [
+      photo('Staff 1', '/assets/staff/2.png'),
+      photo('Staff 2', '/assets/staff/3.png'),
+      photo('Staff 3', '/assets/staff/4.png'),
+      photo('Staff 4', '/assets/staff/5.png'),
+      photo('Staff 5', '/assets/staff/7.png'),
+      photo('Staff 6', '/assets/staff/9.png'),
+      photo('Staff 7', '/assets/staff/10.png'),
+      photo('Staff 8', '/assets/staff/11.png'),
+      photo('Staff 9', '/assets/staff/12.png'),
+      photo('Staff 10', '/assets/staff/13.png'),
+      photo('Staff 11', '/assets/staff/14.png'),
+      photo('Staff 12', '/assets/staff/15.png'),
+      photo('Staff 13', '/assets/staff/16.png'),
+      photo('Staff 14', '/assets/staff/17.png'),
+      photo('Staff 15', '/assets/staff/18.png'),
+      photo('Staff 16', '/assets/staff/19.png'),
+      photo('Staff 17', '/assets/staff/20.png'),
+      photo('Staff 18', '/assets/staff/21.png'),
+      photo('Staff 19', '/assets/staff/22.png'),
+    ],
   },
   {
     id: 'memories',
@@ -75,7 +85,6 @@ const sections = [
       photo('WhatsApp 1', '/assets/photos/wa-1.jpeg'),
       photo('WhatsApp 2', '/assets/photos/wa-2.jpeg'),
       photo('WhatsApp 3', '/assets/photos/wa-3.jpeg'),
-      photo('WhatsApp 4', '/assets/photos/wa-4.jpeg'),
     ],
   },
 ];
@@ -89,6 +98,16 @@ const sections = [
 
   <main class="gallery-page">
     <section class="gallery-hero">
+      <div class="slideshow" aria-hidden="true">
+        <div class="slide" style="background-image:url('/assets/photos/7.jpeg')"></div>
+        <div class="slide" style="background-image:url('/assets/photos/8.jpeg')"></div>
+        <div class="slide" style="background-image:url('/assets/photos/10.jpeg')"></div>
+        <div class="slide" style="background-image:url('/assets/photos/12.jpeg')"></div>
+        <div class="slide" style="background-image:url('/assets/photos/14.jpeg')"></div>
+        <div class="slide" style="background-image:url('/assets/photos/wa-1.jpeg')"></div>
+        <div class="slide" style="background-image:url('/assets/photos/wa-2.jpeg')"></div>
+
+      </div>
       <div class="gallery-hero-overlay"></div>
       <div class="gallery-hero-content">
         <h1 class="gallery-heading">Gallery</h1>
@@ -122,31 +141,7 @@ const sections = [
             data-gallery-panel={section.id}
             hidden={i !== 0}
           >
-            {section.staffRows ? (
-              <div class="staff-hierarchy">
-                {staffRows.map((row) => (
-                  <div class="staff-row">
-                    {row.map((item) => (
-                      <div class="gallery-item">
-                        <a href={item.src} class="gallery-link" data-gallery-lightbox>
-                          <img src={item.src} alt={item.label} class="gallery-img" loading="lazy" />
-                          <div class="gallery-overlay">
-                            <span class="gallery-icon">
-                              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                <line x1="11" y1="8" x2="11" y2="14"></line>
-                                <line x1="8" y1="11" x2="14" y2="11"></line>
-                              </svg>
-                            </span>
-                          </div>
-                        </a>
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            ) : section.categories ? (
+            {section.categories ? (
               section.categories.map((cat) => (
                 <div class="gallery-category">
                   <h2 class="gallery-category-title">{cat.title}</h2>
@@ -215,13 +210,38 @@ const sections = [
 
   .gallery-hero {
     position: relative;
-    height: 50vw;
-    min-height: 180px;
-    max-height: 280px;
-    background: url('/assets/photos/wa-1.jpeg') center/cover no-repeat;
+    height: 80vh;
+    min-height: 400px;
+    max-height: 1000px;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
+  }
+
+  .slideshow {
+    position: absolute;
+    inset: 0;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center top;
+    opacity: 0;
+    animation: slideShow 24s infinite;
+  }
+  .slide:nth-child(1) { animation-delay: 0s; }
+  .slide:nth-child(2) { animation-delay: 3.4s; }
+  .slide:nth-child(3) { animation-delay: 6.8s; }
+  .slide:nth-child(4) { animation-delay: 10.2s; }
+  .slide:nth-child(5) { animation-delay: 13.6s; }
+  .slide:nth-child(6) { animation-delay: 17s; }
+  .slide:nth-child(7) { animation-delay: 20.4s; }
+
+  @keyframes slideShow {
+    0%, 100% { opacity: 0; }
+    5%, 23% { opacity: 1; }
   }
 
   .gallery-hero-overlay {
@@ -289,13 +309,6 @@ const sections = [
     .gallery-tabs::-webkit-scrollbar { display: none; }
     .gallery-tab { flex-shrink: 0; }
 
-    .staff-row {
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .staff-row .gallery-item {
-      width: clamp(100px, 40vw, 160px);
-    }
     .gallery-category {
       margin-bottom: 36px;
     }
@@ -394,33 +407,6 @@ const sections = [
   .gallery-icon:hover {
     background: var(--green);
     color: var(--white);
-  }
-
-  .staff-hierarchy {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .staff-row {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-  }
-
-  .staff-row .gallery-item {
-    width: clamp(100px, 28vw, 180px);
-  }
-
-  @media (min-width: 600px) {
-    .staff-row { gap: 16px; }
-    .staff-row .gallery-item { width: clamp(140px, 20vw, 220px); }
-  }
-
-  @media (min-width: 1024px) {
-    .staff-row { gap: 24px; }
-    .staff-row .gallery-item { width: clamp(160px, 18vw, 240px); }
   }
 
   .lightbox {
