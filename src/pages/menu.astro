@@ -87,7 +87,6 @@ import Footer from '../components/Footer.astro';
 
   .magazine {
     position: relative;
-    transition: left 0.4s ease;
   }
 
   .magazine .turn-page {
@@ -197,23 +196,6 @@ import Footer from '../components/Footer.astro';
       scaler.style.transform = 'scale(' + lastScale + ')';
     }
 
-    function centerMagazine() {
-      try {
-        var p = magazine.turn('page');
-        var magazineEl = magazine[0];
-        if (isMobile()) {
-          magazineEl.style.left = '0px';
-        } else {
-          var pageWidth = PAGE_W;
-          if (p <= 1) {
-            magazineEl.style.left = -(pageWidth / 2) + 'px';
-          } else {
-            magazineEl.style.left = '0px';
-          }
-        }
-      } catch (e) {}
-    }
-
     function updateNav() {
       try {
         var p = magazine.turn('page');
@@ -244,14 +226,13 @@ import Footer from '../components/Footer.astro';
         gradients: true,
         elevation: 50,
         when: {
-          turned: function () { updateNav(); centerMagazine(); },
+          turned: function () { updateNav(); },
           start: function () { updateNav(); }
         }
       });
 
       currentMode = mode;
       updateNav();
-      centerMagazine();
       scaleBook();
       loader.classList.add('hidden');
       viewport.style.display = '';
