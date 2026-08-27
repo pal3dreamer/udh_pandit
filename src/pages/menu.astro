@@ -10,8 +10,7 @@ import Footer from '../components/Footer.astro';
 >
   <Navbar />
 
-  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/3/turn.min.js"></script>
+  <script is:inline src="https://unpkg.com/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 
   <main class="menu-flip-page">
     <div class="flipbook-loader" id="loader">
@@ -19,10 +18,8 @@ import Footer from '../components/Footer.astro';
       <p class="loader-text">Loading menu&hellip;</p>
     </div>
 
-    <div class="magazine-viewport" id="viewport" style="display:none">
-      <div class="magazine-wrap" id="magazine-wrap">
-        <div class="magazine" id="magazine"></div>
-      </div>
+    <div class="flipbook-viewport" id="viewport" style="display:none">
+      <div class="flipbook" id="flipbook"></div>
     </div>
 
     <div class="flip-nav" id="flip-nav" style="display:none">
@@ -72,35 +69,16 @@ import Footer from '../components/Footer.astro';
     color: var(--green-dark);
   }
 
-  .magazine-viewport {
+  .flipbook-viewport {
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 0;
+    padding: 20px 0;
   }
 
-  .magazine-wrap {
-    position: relative;
-    overflow: visible;
-  }
-
-  .magazine {
-    position: relative;
-  }
-
-  .magazine .turn-page {
-    background-color: var(--white);
-    box-shadow: 0 0 20px rgba(0,0,0,0.15);
-    overflow: hidden;
-  }
-
-  .magazine .turn-page img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    pointer-events: none;
+  .flipbook {
+    box-shadow: 0 4px 30px rgba(0,0,0,0.15);
   }
 
   .flip-nav {
@@ -136,25 +114,10 @@ import Footer from '../components/Footer.astro';
   @media (prefers-reduced-motion: reduce) {
     .loader-spinner { animation: none; }
   }
-
-  @media (max-width: 599px) {
-    .magazine .turn-page img {
-      object-fit: contain;
-    }
-  }
 </style>
 
 <script is:inline>
-  $(document).ready(function () {
-    var magazine = $('#magazine');
-    var magazineWrap = document.getElementById('magazine-wrap');
-    var loader = document.getElementById('loader');
-    var viewport = document.getElementById('viewport');
-    var flipNav = document.getElementById('flip-nav');
-    var prevBtn = document.getElementById('prev');
-    var nextBtn = document.getElementById('next');
-    var counter = document.getElementById('counter');
-
+  (function () {
     var IMAGES = [
       '/assets/menu/2.jpg',
       '/assets/menu/3.jpg',
@@ -170,105 +133,129 @@ import Footer from '../components/Footer.astro';
       '/assets/menu/13.jpg',
     ];
     var totalPages = IMAGES.length;
-
     var A4_RATIO = 595.5 / 842.25;
-    var currentMode = null;
-    var currentPage = 1;
 
-    function isMobile() {
-      return window.innerWidth < 600;
-    }
+    var flipbookEl = document.getElementById('flipbook');
+    var loader = document.getElementById('loader');
+    var viewport = document.getElementById('viewport');
+    var flipNav = document.getElementById('flip-nav');
+    var prevBtn = document.getElementById('prev');
+    var nextBtn = document.getElementById('next');
+    var counter = document.getElementById('counter');
+
+    var flipbook = null;
 
     function getDims() {
       var vw = window.innerWidth;
       var vh = window.innerHeight;
-      var padX = isMobile() ? 8 : 40;
+      var padX = vw < 600 ? 16 : 60;
       var navH = 72;
       var availW = vw - padX * 2;
-      var availH = vh - navH;
+      var availH = vh - navH - 40;
       var pageH = Math.min(Math.floor(availH), 840);
       var pageW = Math.round(pageH * A4_RATIO);
-      var bookW = isMobile() ? pageW : pageW * 2;
-      return { pageW: pageW, pageH: pageH, bookW: bookW };
+      if (pageW * 2 > availW) {
+        pageW = Math.floor(availW / 2);
+        pageH = Math.round(pageW / A4_RATIO);
+      }
+      return { pageW: pageW, pageH: pageH };
     }
 
     function updateNav() {
-      try {
-        currentPage = magazine.turn('page');
-        var display = currentPage - 1;
-        if (display < 1) display = 1;
-        if (display > totalPages) display = totalPages;
-        counter.textContent = display + ' / ' + totalPages;
-        $(prevBtn).prop('disabled', currentPage <= 1);
-        $(nextBtn).prop('disabled', currentPage >= totalPages);
-      } catch (e) {}
+      if (!flipbook) return;
+      var p = flipbook.getCurrentPageIndex();
+      var total = flipbook.getPageCount();
+      counter.textContent = (p + 1) + ' / ' + total;
+      prevBtn.disabled = p <= 0;
+      nextBtn.disabled = p >= total - 1;
     }
 
     function buildBook() {
-      var mode = isMobile() ? 'single' : 'double';
-      var dims = getDims();
-
-      magazine.empty();
-      magazine.css({ width: dims.bookW, height: dims.pageH });
-      magazineWrap.style.width = dims.bookW + 'px';
-      magazineWrap.style.height = dims.pageH + 'px';
-
-      var cover = $('<div />', { 'class': 'even' }).css({ width: dims.pageW, height: dims.pageH }).html('<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--linen);"><span style="font-family:var(--display);font-size:28px;color:var(--green);letter-spacing:0.05em;">Pandit Ji Ki Canteen</span></div>');
-      magazine.append(cover);
-
-      for (var i = 0; i < totalPages; i++) {
-        var cls = (i % 2 === 0) ? 'odd' : 'even';
-        var div = $('<div />', { 'class': cls }).css({ width: dims.pageW, height: dims.pageH });
-        var img = $('<img />', { src: IMAGES[i], alt: 'Menu page ' + (i + 1) });
-        div.append(img);
-        magazine.append(div);
+      if (flipbook) {
+        try { flipbook.destroy(); } catch (e) {}
+        flipbook = null;
       }
 
-      magazine.turn({
-        display: mode,
-        acceleration: true,
-        gradients: true,
-        elevation: 50,
-        when: {
-          turned: function () { updateNav(); },
-          start: function () { updateNav(); }
-        }
+      var dims = getDims();
+
+      var freshEl = document.createElement('div');
+      freshEl.id = 'flipbook';
+      flipbookEl.parentNode.replaceChild(freshEl, flipbookEl);
+      flipbookEl = freshEl;
+
+      for (var i = 0; i < totalPages; i++) {
+        var page = document.createElement('div');
+        page.className = 'flip-page';
+        page.style.width = dims.pageW + 'px';
+        page.style.height = dims.pageH + 'px';
+        var img = document.createElement('img');
+        img.src = IMAGES[i];
+        img.alt = 'Menu page ' + (i + 1);
+        img.draggable = false;
+        img.style.width = '100%';
+        img.style.height = '100%';
+        img.style.objectFit = 'cover';
+        img.style.display = 'block';
+        page.appendChild(img);
+        flipbookEl.appendChild(page);
+      }
+
+      flipbook = new St.PageFlip(flipbookEl, {
+        width: dims.pageW,
+        height: dims.pageH,
+        size: 'fixed',
+        showCover: true,
+        usePortrait: isMobile(),
+        maxShadowOpacity: 0.3,
+        drawShadow: true,
+        flippingTime: 700,
+        startZIndex: 0,
+        autoSize: false,
+        startPage: 0,
+        mobileScrollSupport: true,
+        clickEventForward: false,
+        swipeDistance: 30,
       });
 
-      currentMode = mode;
+      flipbook.loadFromHTML(flipbookEl.querySelectorAll('.flip-page'));
+
+      flipbook.on('flip', function () { updateNav(); });
+      flipbook.on('changeState', function () { updateNav(); });
+
       updateNav();
       loader.classList.add('hidden');
       viewport.style.display = '';
       flipNav.style.display = '';
     }
 
-    function reinitBook() {
-      var newMode = isMobile() ? 'single' : 'double';
-      if (newMode === currentMode) return;
-      try { magazine.turn('destroy'); } catch (e) {}
-      magazine.empty();
-      loader.classList.remove('hidden');
-      viewport.style.display = 'none';
-      flipNav.style.display = 'none';
+    prevBtn.addEventListener('click', function () {
+      if (flipbook) flipbook.flipPrev();
+    });
+
+    nextBtn.addEventListener('click', function () {
+      if (flipbook) flipbook.flipNext();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!flipbook) return;
+      if (e.key === 'ArrowLeft' || e.keyCode === 37) flipbook.flipPrev();
+      if (e.key === 'ArrowRight' || e.keyCode === 39) flipbook.flipNext();
+    });
+
+    function init() {
+      if (typeof St === 'undefined' || !St.PageFlip) {
+        setTimeout(init, 100);
+        return;
+      }
       buildBook();
     }
 
-    $(prevBtn).on('click', function () { magazine.turn('previous'); });
-    $(nextBtn).on('click', function () { magazine.turn('next'); });
-
-    $(document).on('keydown', function (e) {
-      if (e.keyCode === 37) magazine.turn('previous');
-      if (e.keyCode === 39) magazine.turn('next');
-    });
-
     var resizeTimer;
-    $(window).on('resize', function () {
+    window.addEventListener('resize', function () {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () {
-        reinitBook();
-      }, 300);
+      resizeTimer = setTimeout(buildBook, 300);
     });
 
-    buildBook();
-  });
+    init();
+  })();
 </script>
