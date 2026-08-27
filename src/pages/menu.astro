@@ -153,14 +153,17 @@ import Footer from '../components/Footer.astro';
     function getDims() {
       var vw = window.innerWidth;
       var vh = window.innerHeight;
-      var padX = vw < 600 ? 16 : 60;
+      var padX = vw < 600 ? 4 : 60;
       var navH = 72;
       var availW = vw - padX * 2;
       var availH = vh - navH - 40;
       var pageH = Math.min(Math.floor(availH), 840);
       var pageW = Math.round(pageH * A4_RATIO);
-      if (pageW * 2 > availW) {
+      if (!isMobile() && pageW * 2 > availW) {
         pageW = Math.floor(availW / 2);
+        pageH = Math.round(pageW / A4_RATIO);
+      } else if (isMobile() && pageW > availW) {
+        pageW = Math.floor(availW);
         pageH = Math.round(pageW / A4_RATIO);
       }
       return { pageW: pageW, pageH: pageH };
@@ -175,7 +178,9 @@ import Footer from '../components/Footer.astro';
       nextBtn.disabled = p >= total - 1;
       if (!isMobile()) {
         if (p === 0) {
-          flipbookEl.style.marginLeft = '-' + Math.round(dims.pageW * 0.65) + 'px';
+          flipbookEl.style.marginLeft = '-' + dims.pageW + 'px';
+        } else if (p === total - 1) {
+          flipbookEl.style.marginLeft = dims.pageW + 'px';
         } else {
           flipbookEl.style.marginLeft = '0px';
         }
