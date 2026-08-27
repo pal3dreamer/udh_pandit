@@ -20,9 +20,7 @@ import Footer from '../components/Footer.astro';
     </div>
 
     <div class="magazine-viewport" id="viewport" style="display:none">
-      <div class="magazine-scaler" id="scaler">
-        <div class="magazine" id="magazine"></div>
-      </div>
+      <div class="magazine" id="magazine"></div>
     </div>
 
     <div class="flip-nav" id="flip-nav" style="display:none">
@@ -81,10 +79,6 @@ import Footer from '../components/Footer.astro';
     padding: 10px 0;
   }
 
-  .magazine-scaler {
-    transform-origin: center center;
-  }
-
   .magazine {
     position: relative;
   }
@@ -100,6 +94,7 @@ import Footer from '../components/Footer.astro';
     height: 100%;
     object-fit: cover;
     display: block;
+    pointer-events: none;
   }
 
   .flip-nav {
@@ -146,7 +141,6 @@ import Footer from '../components/Footer.astro';
 <script is:inline>
   $(document).ready(function () {
     var magazine = $('#magazine');
-    var scaler = document.getElementById('scaler');
     var loader = document.getElementById('loader');
     var viewport = document.getElementById('viewport');
     var flipNav = document.getElementById('flip-nav');
@@ -170,51 +164,46 @@ import Footer from '../components/Footer.astro';
     ];
     var totalPages = IMAGES.length;
 
-    var A4_W = 595.5;
-    var A4_H = 842.25;
-    var BOOK_H = 780;
-    var PAGE_W = Math.round(BOOK_H * (A4_W / A4_H));
-    var BOOK_W_DOUBLE = PAGE_W * 2;
-
+    var A4_RATIO = 595.5 / 842.25;
     var currentMode = null;
-    var lastScale = 1;
+    var currentPage = 1;
 
     function isMobile() {
       return window.innerWidth < 600;
     }
 
-    function scaleBook() {
+    function getDims() {
       var vw = window.innerWidth;
       var vh = window.innerHeight;
-      var padX = vw < 600 ? 8 : 40;
-      var bookW = isMobile() ? PAGE_W : BOOK_W_DOUBLE;
+      var padX = isMobile() ? 8 : 40;
+      var navH = 72;
       var availW = vw - padX * 2;
-      var availH = vh - 80;
-      var scaleW = availW / bookW;
-      var scaleH = availH / BOOK_H;
-      lastScale = Math.min(scaleW, scaleH, 1.2);
-      scaler.style.transform = 'scale(' + lastScale + ')';
+      var availH = vh - navH;
+      var pageH = Math.min(Math.floor(availH), 840);
+      var pageW = Math.round(pageH * A4_RATIO);
+      var bookW = isMobile() ? pageW : pageW * 2;
+      return { pageW: pageW, pageH: pageH, bookW: bookW };
     }
 
     function updateNav() {
       try {
-        var p = magazine.turn('page');
-        counter.textContent = p + ' / ' + totalPages;
-        $(prevBtn).prop('disabled', p <= 1);
-        $(nextBtn).prop('disabled', p >= totalPages);
+        currentPage = magazine.turn('page');
+        counter.textContent = currentPage + ' / ' + totalPages;
+        $(prevBtn).prop('disabled', currentPage <= 1);
+        $(nextBtn).prop('disabled', currentPage >= totalPages);
       } catch (e) {}
     }
 
     function buildBook() {
       var mode = isMobile() ? 'single' : 'double';
-      var bookW = isMobile() ? PAGE_W : BOOK_W_DOUBLE;
+      var dims = getDims();
 
       magazine.empty();
-      magazine.css({ width: bookW, height: BOOK_H });
+      magazine.css({ width: dims.bookW, height: dims.pageH });
 
       for (var i = 0; i < totalPages; i++) {
         var cls = (i % 2 === 0) ? 'odd' : 'even';
-        var div = $('<div />', { 'class': cls }).css({ width: PAGE_W, height: BOOK_H });
+        var div = $('<div />', { 'class': cls }).css({ width: dims.pageW, height: dims.pageH });
         var img = $('<img />', { src: IMAGES[i], alt: 'Menu page ' + (i + 1) });
         div.append(img);
         magazine.append(div);
@@ -233,7 +222,6 @@ import Footer from '../components/Footer.astro';
 
       currentMode = mode;
       updateNav();
-      scaleBook();
       loader.classList.add('hidden');
       viewport.style.display = '';
       flipNav.style.display = '';
@@ -263,8 +251,7 @@ import Footer from '../components/Footer.astro';
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(function () {
         reinitBook();
-        scaleBook();
-      }, 200);
+      }, 300);
     });
 
     buildBook();
