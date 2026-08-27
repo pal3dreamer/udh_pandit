@@ -136,6 +136,12 @@ import Footer from '../components/Footer.astro';
   @media (prefers-reduced-motion: reduce) {
     .loader-spinner { animation: none; }
   }
+
+  @media (max-width: 599px) {
+    .magazine .turn-page img {
+      object-fit: contain;
+    }
+  }
 </style>
 
 <script is:inline>
@@ -168,29 +174,42 @@ import Footer from '../components/Footer.astro';
     var A4_W = 595.5;
     var A4_H = 842.25;
     var BOOK_H = 780;
-    var BOOK_W = Math.round(BOOK_H * (A4_W / A4_H) * 2);
+    var PAGE_W = Math.round(BOOK_H * (A4_W / A4_H));
+    var BOOK_W_DOUBLE = PAGE_W * 2;
+
+    var currentMode = null;
+    var lastScale = 1;
+
+    function isMobile() {
+      return window.innerWidth < 600;
+    }
 
     function scaleBook() {
       var vw = window.innerWidth;
       var vh = window.innerHeight;
       var padX = vw < 600 ? 8 : 40;
+      var bookW = isMobile() ? PAGE_W : BOOK_W_DOUBLE;
       var availW = vw - padX * 2;
       var availH = vh - 80;
-      var scaleW = availW / BOOK_W;
+      var scaleW = availW / bookW;
       var scaleH = availH / BOOK_H;
-      var scale = Math.min(scaleW, scaleH, 1.2);
-      scaler.style.transform = 'scale(' + scale + ')';
+      lastScale = Math.min(scaleW, scaleH, 1.2);
+      scaler.style.transform = 'scale(' + lastScale + ')';
     }
 
     function centerMagazine() {
       try {
         var p = magazine.turn('page');
         var magazineEl = magazine[0];
-        var pageWidth = BOOK_W / 2;
-        if (p <= 1) {
-          magazineEl.style.left = -(pageWidth / 2) + 'px';
-        } else {
+        if (isMobile()) {
           magazineEl.style.left = '0px';
+        } else {
+          var pageWidth = PAGE_W;
+          if (p <= 1) {
+            magazineEl.style.left = -(pageWidth / 2) + 'px';
+          } else {
+            magazineEl.style.left = '0px';
+          }
         }
       } catch (e) {}
     }
@@ -205,20 +224,22 @@ import Footer from '../components/Footer.astro';
     }
 
     function buildBook() {
-      var pageW = BOOK_W / 2;
+      var mode = isMobile() ? 'single' : 'double';
+      var bookW = isMobile() ? PAGE_W : BOOK_W_DOUBLE;
+
+      magazine.empty();
+      magazine.css({ width: bookW, height: BOOK_H });
 
       for (var i = 0; i < totalPages; i++) {
         var cls = (i % 2 === 0) ? 'odd' : 'even';
-        var div = $('<div />', { 'class': cls }).css({ width: pageW, height: BOOK_H });
+        var div = $('<div />', { 'class': cls }).css({ width: PAGE_W, height: BOOK_H });
         var img = $('<img />', { src: IMAGES[i], alt: 'Menu page ' + (i + 1) });
         div.append(img);
         magazine.append(div);
       }
 
-      magazine.css({ width: BOOK_W, height: BOOK_H });
-
       magazine.turn({
-        display: 'double',
+        display: mode,
         acceleration: true,
         gradients: true,
         elevation: 50,
@@ -228,12 +249,24 @@ import Footer from '../components/Footer.astro';
         }
       });
 
+      currentMode = mode;
       updateNav();
       centerMagazine();
       scaleBook();
       loader.classList.add('hidden');
       viewport.style.display = '';
       flipNav.style.display = '';
+    }
+
+    function reinitBook() {
+      var newMode = isMobile() ? 'single' : 'double';
+      if (newMode === currentMode) return;
+      try { magazine.turn('destroy'); } catch (e) {}
+      magazine.empty();
+      loader.classList.remove('hidden');
+      viewport.style.display = 'none';
+      flipNav.style.display = 'none';
+      buildBook();
     }
 
     $(prevBtn).on('click', function () { magazine.turn('previous'); });
@@ -244,7 +277,14 @@ import Footer from '../components/Footer.astro';
       if (e.keyCode === 39) magazine.turn('next');
     });
 
-    $(window).on('resize', function () { scaleBook(); });
+    var resizeTimer;
+    $(window).on('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        reinitBook();
+        scaleBook();
+      }, 200);
+    });
 
     buildBook();
   });
