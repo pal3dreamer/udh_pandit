@@ -198,6 +198,16 @@ import Footer from '../components/Footer.astro';
         counter.textContent = currentPage + ' / ' + totalPages;
         $(prevBtn).prop('disabled', currentPage <= 1);
         $(nextBtn).prop('disabled', currentPage >= totalPages);
+        if (!isMobile()) {
+          var dims = getDims();
+          if (currentPage === 1) {
+            magazineWrap.style.marginLeft = '-' + (dims.pageW / 2) + 'px';
+          } else {
+            magazineWrap.style.marginLeft = '0px';
+          }
+        } else {
+          magazineWrap.style.marginLeft = '0px';
+        }
       } catch (e) {}
     }
 
