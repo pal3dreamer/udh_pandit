@@ -301,17 +301,16 @@ const steps = [
     text-transform: uppercase;
     color: var(--green);
     opacity: 0;
-    animation: fadeIn 0.5s ease 2.5s forwards;
+    animation: fadeIn 0.5s ease 3s forwards;
   }
 
   .typewriter {
     display: inline;
     overflow: hidden;
     border-right: 2px solid var(--gold);
-    animation: typing 2s steps(30, end) forwards, blink 0.6s step-end infinite;
     white-space: normal;
     clip-path: inset(0 100% 0 0);
-    animation: typeReveal 2s steps(30, end) forwards, blink 0.6s step-end infinite;
+    animation: typeReveal 2.5s steps(37, end) forwards, blink 0.6s step-end infinite;
   }
   @keyframes typeReveal {
     from { clip-path: inset(0 100% 0 0); }
@@ -862,6 +861,9 @@ const steps = [
     z-index: 3;
     transform: translateY(-50%);
   }
+
+  /* ============ Mobile only ============ */
+  html[data-device="mobile"] .sticker-badge--2 { display: none; }
 
   /* ============ Mobile menu circles ============ */
   html[data-device="mobile"] .menu-item-img {
