@@ -288,6 +288,20 @@ const sections = [
     }
     .gallery-tabs::-webkit-scrollbar { display: none; }
     .gallery-tab { flex-shrink: 0; }
+
+    .staff-row {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .staff-row .gallery-item {
+      width: clamp(100px, 40vw, 160px);
+    }
+    .gallery-category {
+      margin-bottom: 36px;
+    }
+    .gallery-category-title {
+      margin-bottom: 20px;
+    }
   }
 
   .gallery-container {
