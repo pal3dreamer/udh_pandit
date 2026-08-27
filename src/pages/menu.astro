@@ -92,24 +92,15 @@ import Footer from '../components/Footer.astro';
 
   .magazine .turn-page {
     background-color: var(--white);
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
     box-shadow: 0 0 20px rgba(0,0,0,0.15);
+    overflow: hidden;
   }
 
-  .magazine .turn-page .gradient {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-  }
-
-  .magazine .even .gradient {
-    background-image: linear-gradient(to left, rgba(0,0,0,0) 95%, rgba(0,0,0,0.15) 100%);
-  }
-
-  .magazine .odd .gradient {
-    background-image: linear-gradient(to right, rgba(0,0,0,0) 95%, rgba(0,0,0,0.1) 100%);
+  .magazine .turn-page img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .flip-nav {
@@ -214,11 +205,13 @@ import Footer from '../components/Footer.astro';
     }
 
     function buildBook() {
+      var pageW = BOOK_W / 2;
+
       for (var i = 0; i < totalPages; i++) {
         var cls = (i % 2 === 0) ? 'odd' : 'even';
-        var div = $('<div />', { 'class': cls })
-          .css('backgroundImage', 'url(' + IMAGES[i] + ')')
-          .html('<div class="gradient"></div>');
+        var div = $('<div />', { 'class': cls }).css({ width: pageW, height: BOOK_H });
+        var img = $('<img />', { src: IMAGES[i], alt: 'Menu page ' + (i + 1) });
+        div.append(img);
         magazine.append(div);
       }
 
