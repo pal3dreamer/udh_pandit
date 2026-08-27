@@ -20,17 +20,82 @@ const steps = [
 
   <main>
     <section id="home" class="banner">
+      <div class="scattered-badges" aria-hidden="true">
+        <span class="badge badge--circle badge--1">100% VEG</span>
+        <span class="badge badge--stamp badge--2">Since<br>1954</span>
+        <span class="badge badge--ribbon badge--3">Campus Special</span>
+        <span class="badge badge--circle badge--4">DU</span>
+        <span class="badge badge--stamp badge--5">Adda</span>
+        <span class="badge badge--star badge--6">&#9733;</span>
+        <span class="badge badge--hex badge--7">Chai<br>&amp; Samosa</span>
+        <span class="badge badge--seal badge--8">OG</span>
+        <span class="badge badge--circle badge--9">North Campus</span>
+        <span class="badge badge--star badge--10">&#9733;</span>
+        <span class="badge badge--ribbon badge--11">Open Daily</span>
+        <span class="badge badge--stamp badge--12">Pure<br>Veg</span>
+        <span class="badge badge--circle badge--r1">LU</span>
+        <span class="badge badge--star badge--r2">&#9733;</span>
+        <span class="badge badge--stamp badge--r3">Hostel<br>Ka dhaba</span>
+        <span class="badge badge--hex badge--r4">Parantha<br>King</span>
+        <span class="badge badge--seal badge--r5">OG</span>
+        <span class="badge badge--circle badge--r6">DU</span>
+        <span class="badge badge--star badge--r7">&#9733;</span>
+        <span class="badge badge--ribbon badge--r8">Dilli<br>waala</span>
+        <span class="badge badge--stamp badge--r9">No.1</span>
+        <span class="badge badge--circle badge--r10">54</span>
+        <span class="badge badge--star badge--r11">&#9733;</span>
+        <span class="badge badge--hex badge--r12">Maggi<br>Point</span>
+        <span class="badge badge--seal badge--r13">Fav</span>
+        <span class="badge badge--stamp badge--r14">Cheap<br>&amp; Best</span>
+        <span class="badge badge--circle badge--r15">Jai</span>
+        <span class="badge badge--star badge--r16">&#9733;</span>
+        <span class="badge badge--ribbon badge--r17">Open<br>Till Late</span>
+        <span class="badge badge--hex badge--r18">Chai<br>Point</span>
+        <span class="badge badge--seal badge--r19">UNI</span>
+        <span class="badge badge--circle badge--r20">54</span>
+      </div>
       <img class="hero-img" src="/assets/hero_left.png" alt="Pandit Ji Ki Canteen illustration" loading="eager" />
       <div class="hero-quote-wrap" data-reveal>
         <blockquote class="hero-quote">
           <span class="quote-mark quote-mark-open" aria-hidden="true">&ldquo;</span>
-          Yahan ka samosa<br />tumse zyada senior hai.<span class="quote-mark" aria-hidden="true">&rdquo;</span>
+          <span class="typewriter">Yahan ka samosa<br />tumse zyada senior hai.</span><span class="quote-mark" aria-hidden="true">&rdquo;</span>
         </blockquote>
         <p class="quote-attribution">&mdash; Pandit Ji&rsquo;s Canteen, Est. 1954</p>
       </div>
     </section>
 
+    <div class="ticker-wrap">
+      <div class="marqueefy" data-mq-speed="40" data-mq-direction="left" data-mq-pauseonhover="true">
+        <div class="ticker-content">
+          <span class="ticker-item">chai aur samosa ka Gill</span>
+          <span class="ticker-dot"></span>
+          <span class="ticker-item">Serving since 1954</span>
+          <span class="ticker-dot"></span>
+          <span class="ticker-item">Meetha Samosa - Campus Legend</span>
+          <span class="ticker-dot"></span>
+          <span class="ticker-item">DU North Campus Adda</span>
+          <span class="ticker-dot"></span>
+          <span class="ticker-item">Where papers were planned</span>
+          <span class="ticker-dot"></span>
+          <span class="ticker-item">Chai ka cup, yaadon kasum</span>
+          <span class="ticker-dot"></span>
+        </div>
+      </div>
+    </div>
+
     <section class="section about-us" id="about-us">
+      <div class="scattered-badges" aria-hidden="true">
+        <span class="badge badge--circle badge--13">Chai</span>
+        <span class="badge badge--stamp badge--14">Open<br>Daily</span>
+        <span class="badge badge--ribbon badge--15">Since 1954</span>
+        <span class="badge badge--circle badge--16">North Campus</span>
+        <span class="badge badge--star badge--17">&#9733;</span>
+        <span class="badge badge--hex badge--18">Meetha<br>Samosa</span>
+        <span class="badge badge--seal badge--19">Delhi<br>Uni</span>
+        <span class="badge badge--stamp badge--20">Budget<br>Friendly</span>
+        <span class="badge badge--star badge--21">&#9733;</span>
+        <span class="badge badge--ribbon badge--22">Student Fav</span>
+      </div>
       <div class="container">
         <div class="about-grid">
           <div class="about-content" data-reveal="left">
@@ -60,24 +125,30 @@ const steps = [
     <section class="section dhaba-menu" id="dhaba-menu">
       <div class="container">
         <div class="menu-grid">
-          <div class="menu-item-img" data-reveal="zoom">
+          <div class="menu-item-img">
             <img
               class="menu-food"
               src="/assets/chowmein.jpeg"
               loading="lazy"
               alt="chowmein"
+              data-aos="fade-right"
+              data-aos-delay="0"
             />
             <img
               class="menu-samosa"
               src="/assets/samosa-sweet.jpg"
               loading="lazy"
               alt="meetha samosa"
+              data-aos="fade-up"
+              data-aos-delay="200"
             />
             <img
               class="menu-tea"
               src="/assets/chai.jpeg"
               loading="lazy"
               alt="cutting chai"
+              data-aos="fade-left"
+              data-aos-delay="400"
             />
           </div>
 
@@ -123,6 +194,7 @@ const steps = [
 
     <section class="section contact" id="contact">
       <div class="container">
+        <span class="sticker-badge sticker-badge--2" aria-hidden="true">Campus Adda</span>
         <div class="contact-grid">
           <div class="contact-form-col" data-reveal="left">
             <h1 class="main-heading">
@@ -228,11 +300,72 @@ const steps = [
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--green);
+    opacity: 0;
+    animation: fadeIn 0.5s ease 2.5s forwards;
+  }
+
+  .typewriter {
+    display: inline;
+    overflow: hidden;
+    border-right: 2px solid var(--gold);
+    animation: typing 2s steps(30, end) forwards, blink 0.6s step-end infinite;
+    white-space: normal;
+    clip-path: inset(0 100% 0 0);
+    animation: typeReveal 2s steps(30, end) forwards, blink 0.6s step-end infinite;
+  }
+  @keyframes typeReveal {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0% 0 0); }
+  }
+  @keyframes blink {
+    50% { border-color: transparent; }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
   }
 
   /* ============ About ============ */
   .about-us {
     background: var(--linen);
+    padding-top: 0;
+    margin-top: -120px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ============ Ticker ============ */
+  .ticker-wrap {
+    background: var(--red);
+    padding: 12px 0;
+    overflow: hidden;
+  }
+
+  @media (max-width: 767px) {
+    .ticker-wrap { background: var(--linen); padding: 60px 0; border: none; }
+    .ticker-wrap .marqueefy { visibility: hidden; }
+  }
+  .ticker-content {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    font-family: var(--display);
+    font-size: clamp(12px, 2.5vw, 16px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    padding: 0 20px;
+  }
+  .ticker-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+    opacity: 0.6;
   }
   .about-grid {
     display: flex;
@@ -250,13 +383,165 @@ const steps = [
     font-size: 1rem;
     line-height: 1.7;
   }
-  .about-img img { width: 100%; }
+  .about-img img { width: 100%;   }
+
+  /* ============ Sticker Badges ============ */
+  .scattered-badges {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .badge {
+    position: absolute;
+    font-family: var(--display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.08;
+    white-space: nowrap;
+  }
+  .badge--circle {
+    width: clamp(70px, 12vw, 110px);
+    height: clamp(70px, 12vw, 110px);
+    border-radius: 50%;
+    border: 3px solid currentColor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: clamp(10px, 1.8vw, 14px);
+    line-height: 1.2;
+    padding: 8px;
+  }
+  .badge--stamp {
+    border: 3px solid currentColor;
+    padding: clamp(8px, 1.5vw, 14px) clamp(12px, 2vw, 20px);
+    font-size: clamp(11px, 2vw, 16px);
+    line-height: 1.2;
+    text-align: center;
+  }
+  .badge--ribbon {
+    background: currentColor;
+    color: var(--linen) !important;
+    padding: clamp(6px, 1vw, 10px) clamp(16px, 3vw, 32px);
+    font-size: clamp(9px, 1.5vw, 12px);
+    opacity: 0.06;
+  }
+  .badge--star {
+    font-size: clamp(30px, 6vw, 60px);
+    line-height: 1;
+    color: var(--gold);
+  }
+  .badge--hex {
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    background: currentColor;
+    color: var(--linen) !important;
+    width: clamp(70px, 12vw, 100px);
+    height: clamp(70px, 12vw, 100px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: clamp(8px, 1.4vw, 11px);
+    line-height: 1.2;
+    padding: 12px;
+    opacity: 0.07;
+  }
+  .badge--seal {
+    width: clamp(60px, 10vw, 90px);
+    height: clamp(60px, 10vw, 90px);
+    border-radius: 50%;
+    border: 3px double currentColor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: clamp(9px, 1.5vw, 12px);
+    line-height: 1.2;
+    padding: 6px;
+  }
+
+  /* Hero badges — right heavy */
+  .badge--1 { top: 12%; right: 8%; color: var(--gold); transform: rotate(12deg); }
+  .badge--2 { bottom: 18%; left: 5%; color: var(--red); transform: rotate(-8deg); }
+  .badge--3 { top: 60%; right: 5%; color: var(--green); transform: rotate(5deg); }
+  .badge--4 { bottom: 8%; right: 18%; color: var(--gold); transform: rotate(-15deg); }
+  .badge--5 { top: 30%; left: 12%; color: var(--red); transform: rotate(10deg); }
+  .badge--6 { top: 8%; right: 22%; color: var(--gold); transform: rotate(20deg); }
+  .badge--7 { bottom: 25%; right: 6%; color: var(--red); transform: rotate(-6deg); }
+  .badge--8 { top: 45%; right: 10%; color: var(--green); transform: rotate(15deg); }
+  .badge--9 { bottom: 5%; right: 35%; color: var(--gold); transform: rotate(-10deg); }
+  .badge--10 { top: 70%; right: 20%; color: var(--red); transform: rotate(-12deg); }
+  .badge--11 { top: 20%; right: 3%; color: var(--green); transform: rotate(8deg); }
+  .badge--12 { bottom: 12%; left: 18%; color: var(--red); transform: rotate(-5deg); }
+  .badge--r1 { top: 5%; right: 2%; color: var(--red); transform: rotate(18deg); }
+  .badge--r2 { top: 15%; right: 12%; color: var(--gold); transform: rotate(-22deg); }
+  .badge--r3 { top: 25%; right: 1%; color: var(--green); transform: rotate(6deg); }
+  .badge--r4 { top: 35%; right: 8%; color: var(--red); transform: rotate(-10deg); }
+  .badge--r5 { top: 48%; right: 3%; color: var(--gold); transform: rotate(14deg); }
+  .badge--r6 { top: 55%; right: 14%; color: var(--red); transform: rotate(-8deg); }
+  .badge--r7 { top: 65%; right: 2%; color: var(--gold); transform: rotate(25deg); }
+  .badge--r8 { top: 72%; right: 10%; color: var(--green); transform: rotate(-16deg); }
+  .badge--r9 { top: 78%; right: 3%; color: var(--red); transform: rotate(10deg); }
+  .badge--r10 { top: 85%; right: 15%; color: var(--gold); transform: rotate(-20deg); }
+  .badge--r11 { top: 10%; right: 30%; color: var(--red); transform: rotate(12deg); }
+  .badge--r12 { top: 40%; right: 20%; color: var(--green); transform: rotate(-7deg); }
+  .badge--r13 { top: 58%; right: 28%; color: var(--gold); transform: rotate(16deg); }
+  .badge--r14 { top: 68%; right: 32%; color: var(--red); transform: rotate(-14deg); }
+  .badge--r15 { top: 82%; right: 25%; color: var(--green); transform: rotate(9deg); }
+  .badge--r16 { top: 90%; right: 8%; color: var(--gold); transform: rotate(-18deg); }
+  .badge--r17 { top: 3%; right: 18%; color: var(--green); transform: rotate(7deg); }
+  .badge--r18 { top: 50%; right: 22%; color: var(--red); transform: rotate(-12deg); }
+  .badge--r19 { top: 75%; right: 18%; color: var(--gold); transform: rotate(20deg); }
+  .badge--r20 { top: 92%; right: 30%; color: var(--red); transform: rotate(-6deg); }
+
+  /* About badges — right heavy */
+  .badge--13 { top: 10%; left: 5%; color: var(--red); transform: rotate(-10deg); }
+  .badge--14 { bottom: 15%; right: 6%; color: var(--green); transform: rotate(7deg); }
+  .badge--15 { top: 50%; right: 4%; color: var(--red); transform: rotate(-5deg); }
+  .badge--16 { bottom: 8%; right: 18%; color: var(--gold); transform: rotate(12deg); }
+  .badge--17 { top: 15%; right: 15%; color: var(--gold); transform: rotate(-18deg); }
+  .badge--18 { bottom: 25%; right: 3%; color: var(--red); transform: rotate(9deg); }
+  .badge--19 { top: 40%; right: 8%; color: var(--green); transform: rotate(-14deg); }
+  .badge--20 { bottom: 5%; left: 15%; color: var(--red); transform: rotate(6deg); }
+  .badge--21 { top: 65%; right: 22%; color: var(--gold); transform: rotate(16deg); }
+  .badge--22 { top: 8%; right: 2%; color: var(--green); transform: rotate(-8deg); }
+
+  .sticker-badge {
+    position: absolute;
+    font-family: var(--display);
+    font-size: clamp(11px, 2vw, 14px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 8px 16px;
+    border: 2px solid currentColor;
+    border-radius: 4px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .sticker-badge--1 {
+    top: clamp(16px, 3vw, 32px);
+    right: clamp(16px, 3vw, 32px);
+    color: var(--red);
+    transform: rotate(6deg);
+  }
+  .sticker-badge--2 {
+    bottom: clamp(16px, 3vw, 32px);
+    left: clamp(16px, 3vw, 32px);
+    color: var(--gold);
+    transform: rotate(-4deg);
+    border-color: var(--gold);
+  }
 
   .about-img[data-reveal] {
-    transform: translateX(120%);
+    transform: translateY(30px);
+    opacity: 0;
     transition: opacity 0.7s ease, transform 1s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
-  .about-img[data-reveal].is-visible { transform: none; }
+  .about-img[data-reveal].is-visible { transform: none; opacity: 1; }
 
   /* ============ Dhaba menu ============ */
   .dhaba-menu {
@@ -335,6 +620,8 @@ const steps = [
   /* ============ History / Why us ============ */
   .history {
     background: var(--white);
+    position: relative;
+    overflow: hidden;
   }
   .history-grid {
     display: flex;
@@ -390,7 +677,7 @@ const steps = [
   .horn-sub { font-size: 0.85rem; font-weight: 600; }
 
   /* ============ Contact ============ */
-  .contact { background: var(--green); color: var(--white); }
+  .contact { background: var(--green); color: var(--white); position: relative; overflow: hidden; }
   .contact-grid {
     display: flex;
     flex-direction: column;
@@ -482,6 +769,8 @@ const steps = [
       padding: 0;
     }
     .about-grid { grid-template-columns: 50% 41.67%; column-gap: 8.33%; align-items: center; display: grid; }
+    .about-img[data-reveal] { transform: translateX(120%); opacity: 1; }
+    .about-img[data-reveal].is-visible { transform: none; }
     .menu-grid { grid-template-columns: 58.33% 33.33%; column-gap: 8.33%; align-items: center; display: grid; }
     .menu-item-img { min-height: 300px; aspect-ratio: auto; }
     .steps-row { grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -621,5 +910,24 @@ const steps = [
         form.reset();
       }
     });
+  });
+
+  // Confetti on View Menu button
+  document.querySelectorAll('.glass-btn').forEach((btn) => {
+    const fire = (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = (rect.left + rect.width / 2) / window.innerWidth;
+      const y = (rect.top + rect.height / 2) / window.innerHeight;
+      confetti({
+        particleCount: 30,
+        spread: 60,
+        origin: { x, y },
+        colors: ['#980404', '#FBE580', '#93BD57'],
+        scalar: 0.8,
+        ticks: 60,
+      });
+    };
+    btn.addEventListener('mouseenter', fire);
+    btn.addEventListener('touchstart', fire, { passive: true });
   });
 </script>
