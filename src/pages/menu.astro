@@ -10,19 +10,14 @@ import Footer from '../components/Footer.astro';
 >
   <Navbar />
 
-  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/3/turn.min.js"></script>
-
   <main class="menu-flip-page">
     <div class="flipbook-loader" id="loader">
       <div class="loader-spinner"></div>
       <p class="loader-text">Loading menu&hellip;</p>
     </div>
 
-    <div class="magazine-viewport" id="viewport" style="display:none">
-      <div class="magazine-wrap" id="magazine-wrap">
-        <div class="magazine" id="magazine"></div>
-      </div>
+    <div class="flipbook-viewport" id="viewport" style="display:none">
+      <div class="flipbook" id="flipbook"></div>
     </div>
 
     <div class="flip-nav" id="flip-nav" style="display:none">
@@ -72,35 +67,67 @@ import Footer from '../components/Footer.astro';
     color: var(--green-dark);
   }
 
-  .magazine-viewport {
+  .flipbook-viewport {
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 10px 0;
+    perspective: 2000px;
   }
 
-  .magazine-wrap {
+  .flipbook {
     position: relative;
-    overflow: visible;
+    display: flex;
+    justify-content: center;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
-  .magazine {
-    position: relative;
+  .book-page {
+    position: absolute;
+    top: 0;
+    background: var(--white);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+    transform-origin: left center;
+    transition: transform 0.6s ease;
+    transform-style: preserve-3d;
+    cursor: pointer;
   }
 
-  .magazine .turn-page {
-    background-color: var(--white);
-    box-shadow: 0 0 20px rgba(0,0,0,0.15);
-    overflow: hidden;
-  }
-
-  .magazine .turn-page img {
+  .book-page img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
     pointer-events: none;
+  }
+
+  .book-page.flipping {
+    z-index: 10;
+  }
+
+  .book-page.flipped {
+    transform: rotateY(-180deg);
+    z-index: 1;
+  }
+
+  .book-page.right {
+    transform-origin: left center;
+    z-index: 2;
+  }
+
+  .book-page.left {
+    transform-origin: right center;
+    z-index: 3;
+  }
+
+  .book-page.left.flipped {
+    transform: rotateY(0deg);
+  }
+
+  .book-page:not(.flipped):not(.left) {
+    z-index: 4;
   }
 
   .flip-nav {
@@ -135,144 +162,170 @@ import Footer from '../components/Footer.astro';
 
   @media (prefers-reduced-motion: reduce) {
     .loader-spinner { animation: none; }
-  }
-
-  @media (max-width: 599px) {
-    .magazine .turn-page img {
-      object-fit: contain;
-    }
+    .book-page { transition: none; }
   }
 </style>
 
 <script is:inline>
-  $(document).ready(function () {
-    var magazine = $('#magazine');
-    var magazineWrap = document.getElementById('magazine-wrap');
-    var loader = document.getElementById('loader');
-    var viewport = document.getElementById('viewport');
-    var flipNav = document.getElementById('flip-nav');
-    var prevBtn = document.getElementById('prev');
-    var nextBtn = document.getElementById('next');
-    var counter = document.getElementById('counter');
+(function () {
+  var IMAGES = [
+    '/assets/menu/2.jpg',
+    '/assets/menu/3.jpg',
+    '/assets/menu/4.jpg',
+    '/assets/menu/5.jpg',
+    '/assets/menu/6.jpg',
+    '/assets/menu/7.jpg',
+    '/assets/menu/8.jpg',
+    '/assets/menu/9.jpg',
+    '/assets/menu/10.jpg',
+    '/assets/menu/11.jpg',
+    '/assets/menu/12.jpg',
+    '/assets/menu/13.jpg',
+  ];
+  var totalPages = IMAGES.length;
+  var A4_RATIO = 595.5 / 842.25;
 
-    var IMAGES = [
-      '/assets/menu/2.jpg',
-      '/assets/menu/3.jpg',
-      '/assets/menu/4.jpg',
-      '/assets/menu/5.jpg',
-      '/assets/menu/6.jpg',
-      '/assets/menu/7.jpg',
-      '/assets/menu/8.jpg',
-      '/assets/menu/9.jpg',
-      '/assets/menu/10.jpg',
-      '/assets/menu/11.jpg',
-      '/assets/menu/12.jpg',
-      '/assets/menu/13.jpg',
-    ];
-    var totalPages = IMAGES.length;
+  var flipbook = document.getElementById('flipbook');
+  var loader = document.getElementById('loader');
+  var viewport = document.getElementById('viewport');
+  var flipNav = document.getElementById('flip-nav');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var counter = document.getElementById('counter');
 
-    var A4_RATIO = 595.5 / 842.25;
-    var currentMode = null;
-    var currentPage = 1;
+  var currentPage = 0;
+  var pageW, pageH, isMobile;
+  var animating = false;
 
-    function isMobile() {
-      return window.innerWidth < 600;
+  function isMob() { return window.innerWidth < 600; }
+
+  function getDims() {
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var padX = isMob() ? 8 : 40;
+    var navH = 72;
+    var availW = vw - padX * 2;
+    var availH = vh - navH;
+    pageH = Math.min(Math.floor(availH), 840);
+    pageW = Math.round(pageH * A4_RATIO);
+    if (pageW * 2 > availW) {
+      pageW = Math.floor(availW / 2);
+      pageH = Math.round(pageW / A4_RATIO);
     }
+  }
 
-    function getDims() {
-      var vw = window.innerWidth;
-      var vh = window.innerHeight;
-      var padX = isMobile() ? 8 : 40;
-      var navH = 72;
-      var availW = vw - padX * 2;
-      var availH = vh - navH;
-      var pageH = Math.min(Math.floor(availH), 840);
-      var pageW = Math.round(pageH * A4_RATIO);
-      var bookW = isMobile() ? pageW : pageW * 2;
-      return { pageW: pageW, pageH: pageH, bookW: bookW };
-    }
+  function updateNav() {
+    var displayed = isMobile ? currentPage : currentPage;
+    counter.textContent = (displayed + 1) + ' / ' + totalPages;
+    prevBtn.disabled = currentPage <= 0;
+    nextBtn.disabled = currentPage >= totalPages - (isMobile ? 1 : 2);
+  }
 
-    function updateNav() {
-      try {
-        currentPage = magazine.turn('page');
-        counter.textContent = currentPage + ' / ' + totalPages;
-        $(prevBtn).prop('disabled', currentPage <= 1);
-        $(nextBtn).prop('disabled', currentPage >= totalPages);
-        if (!isMobile()) {
-          var dims = getDims();
-          if (currentPage === 1) {
-            magazineWrap.style.marginLeft = '-' + dims.pageW + 'px';
-          } else {
-            magazineWrap.style.marginLeft = '0px';
-          }
+  function render() {
+    isMobile = isMob();
+    getDims();
+    flipbook.innerHTML = '';
+    flipbook.style.width = isMobile ? pageW + 'px' : (pageW * 2) + 'px';
+    flipbook.style.height = pageH + 'px';
+
+    var indices = isMobile ? [currentPage] : [currentPage, currentPage + 1];
+
+    indices.forEach(function (idx, i) {
+      if (idx < 0 || idx >= totalPages) return;
+      var page = document.createElement('div');
+      page.className = 'book-page';
+      page.dataset.page = idx;
+      page.style.width = pageW + 'px';
+      page.style.height = pageH + 'px';
+
+      if (isMobile) {
+        page.style.left = '0px';
+        page.style.position = 'relative';
+      } else {
+        page.style.left = (i * pageW) + 'px';
+        if (i === 0) {
+          page.className += ' left';
         } else {
-          magazineWrap.style.marginLeft = '0px';
+          page.className += ' right';
         }
-      } catch (e) {}
-    }
-
-    function buildBook() {
-      var mode = isMobile() ? 'single' : 'double';
-      var dims = getDims();
-
-      magazine.empty();
-      magazine.css({ width: dims.bookW, height: dims.pageH });
-      magazineWrap.style.width = dims.bookW + 'px';
-      magazineWrap.style.height = dims.pageH + 'px';
-
-      for (var i = 0; i < totalPages; i++) {
-        var cls = (i % 2 === 0) ? 'odd' : 'even';
-        var div = $('<div />', { 'class': cls }).css({ width: dims.pageW, height: dims.pageH });
-        var img = $('<img />', { src: IMAGES[i], alt: 'Menu page ' + (i + 1) });
-        div.append(img);
-        magazine.append(div);
       }
 
-      magazine.turn({
-        display: mode,
-        acceleration: true,
-        gradients: true,
-        elevation: 50,
-        when: {
-          turned: function () { updateNav(); },
-          start: function () { updateNav(); }
-        }
-      });
-
-      currentMode = mode;
-      updateNav();
-      loader.classList.add('hidden');
-      viewport.style.display = '';
-      flipNav.style.display = '';
-    }
-
-    function reinitBook() {
-      var newMode = isMobile() ? 'single' : 'double';
-      if (newMode === currentMode) return;
-      try { magazine.turn('destroy'); } catch (e) {}
-      magazine.empty();
-      loader.classList.remove('hidden');
-      viewport.style.display = 'none';
-      flipNav.style.display = 'none';
-      buildBook();
-    }
-
-    $(prevBtn).on('click', function () { magazine.turn('previous'); });
-    $(nextBtn).on('click', function () { magazine.turn('next'); });
-
-    $(document).on('keydown', function (e) {
-      if (e.keyCode === 37) magazine.turn('previous');
-      if (e.keyCode === 39) magazine.turn('next');
+      var img = document.createElement('img');
+      img.src = IMAGES[idx];
+      img.alt = 'Menu page ' + (idx + 1);
+      img.draggable = false;
+      page.appendChild(img);
+      flipbook.appendChild(page);
     });
 
-    var resizeTimer;
-    $(window).on('resize', function () {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () {
-        reinitBook();
-      }, 300);
-    });
+    updateNav();
+  }
 
-    buildBook();
+  function goNext() {
+    if (animating) return;
+    var step = isMobile ? 1 : 2;
+    if (currentPage + step >= totalPages) return;
+    animating = true;
+    currentPage += step;
+    render();
+    setTimeout(function () { animating = false; }, 100);
+  }
+
+  function goPrev() {
+    if (animating) return;
+    var step = isMobile ? 1 : 2;
+    if (currentPage - step < 0) {
+      if (isMobile) return;
+      currentPage = 0;
+      render();
+      setTimeout(function () { animating = false; }, 100);
+      return;
+    }
+    animating = true;
+    currentPage -= step;
+    render();
+    setTimeout(function () { animating = false; }, 100);
+  }
+
+  prevBtn.addEventListener('click', goPrev);
+  nextBtn.addEventListener('click', goNext);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft' || e.keyCode === 37) goPrev();
+    if (e.key === 'ArrowRight' || e.keyCode === 39) goNext();
   });
+
+  flipbook.addEventListener('click', function (e) {
+    var rect = flipbook.getBoundingClientRect();
+    var x = e.clientX - rect.left;
+    if (x < rect.width / 2) {
+      goPrev();
+    } else {
+      goNext();
+    }
+  });
+
+  var touchStartX = 0;
+  flipbook.addEventListener('touchstart', function (e) {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+  flipbook.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(dx) > 40) {
+      if (dx < 0) goNext();
+      else goPrev();
+    }
+  }, { passive: true });
+
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(render, 200);
+  });
+
+  loader.classList.add('hidden');
+  viewport.style.display = '';
+  flipNav.style.display = '';
+  render();
+})();
 </script>
