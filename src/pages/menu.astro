@@ -19,13 +19,15 @@ import Footer from '../components/Footer.astro';
     </div>
 
     <div class="flipbook-viewport" id="viewport" style="display:none">
-      <div class="flipbook" id="flipbook"></div>
+      <div class="flipbook-wrap">
+        <button class="flip-btn-side" id="prev" aria-label="Previous">&larr;</button>
+        <div class="flipbook" id="flipbook"></div>
+        <button class="flip-btn-side" id="next" aria-label="Next">&rarr;</button>
+      </div>
     </div>
 
     <div class="flip-nav" id="flip-nav" style="display:none">
-      <button class="flip-btn" id="prev" aria-label="Previous">&larr;</button>
       <span class="flip-counter" id="counter">&mdash;</span>
-      <button class="flip-btn" id="next" aria-label="Next">&rarr;</button>
     </div>
   </main>
   <Footer />
@@ -74,7 +76,13 @@ import Footer from '../components/Footer.astro';
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px 0;
+    padding: 20px 0 0;
+  }
+
+  .flipbook-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 
   .flipbook {
@@ -86,22 +94,22 @@ import Footer from '../components/Footer.astro';
     align-items: center;
     justify-content: center;
     gap: 20px;
-    padding: 10px var(--edge) calc(10px + var(--safe-bottom));
+    padding: 4px var(--edge) calc(4px + var(--safe-bottom));
   }
 
-  .flip-btn {
-    width: 52px; height: 52px;
+  .flip-btn-side {
+    width: 44px; height: 44px;
     display: grid; place-items: center;
     border: 2px solid var(--black);
     background: var(--white);
     color: var(--black);
-    font-size: 22px; font-weight: 700;
+    font-size: 20px; font-weight: 700;
     cursor: pointer;
     transition: background 0.15s, color 0.15s;
     flex-shrink: 0;
   }
-  .flip-btn:hover:not(:disabled) { background: var(--green); color: var(--white); border-color: var(--green); }
-  .flip-btn:disabled { opacity: 0.3; cursor: default; }
+  .flip-btn-side:hover:not(:disabled) { background: var(--green); color: var(--white); border-color: var(--green); }
+  .flip-btn-side:disabled { opacity: 0.3; cursor: default; }
 
   .flip-counter {
     font-family: var(--times);
