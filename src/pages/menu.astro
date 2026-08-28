@@ -36,11 +36,12 @@ import Footer from '../components/Footer.astro';
 
 <style>
   .menu-flip-page {
-    min-height: 100vh;
-    min-height: 100svh;
+    height: 100vh;
+    height: 100svh;
     background: var(--linen);
     display: flex;
     flex-direction: column;
+    overflow: hidden;
   }
 
   .flipbook-loader {
@@ -244,7 +245,7 @@ import Footer from '../components/Footer.astro';
         startZIndex: 0,
         autoSize: false,
         startPage: 0,
-        mobileScrollSupport: true,
+        mobileScrollSupport: false,
         clickEventForward: false,
         swipeDistance: 30,
       });
