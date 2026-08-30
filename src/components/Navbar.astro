@@ -48,7 +48,7 @@ const anchor = (id) => (pathname === '/' ? `#${id}` : `/#${id}`);
         </button>
       </div>
 
-      <audio id="bg-music" src="/assets/audio/theme.mp3" loop preload="auto"></audio>
+      <audio id="bg-music" src="/assets/audio/FKJ - Ylang Ylang.mp3" preload="auto"></audio>
     </div>
   </nav>
   </header>
@@ -256,6 +256,7 @@ const anchor = (id) => (pathname === '/' ? `#${id}` : `/#${id}`);
   const audio = document.getElementById('bg-music');
   const musicBtn = document.querySelector('[data-music-toggle]');
   const MUSIC_KEY = 'pj-music';
+  let stopTimer = null;
 
   function setPlaying(playing) {
     musicBtn?.classList.toggle('is-playing', playing);
@@ -263,21 +264,40 @@ const anchor = (id) => (pathname === '/' ? `#${id}` : `/#${id}`);
     musicBtn?.setAttribute('aria-label', playing ? 'Mute music' : 'Play music');
   }
 
-  musicBtn?.addEventListener('click', () => {
+  function playSnippet() {
     if (!audio) return;
+    clearTimeout(stopTimer);
+    audio.currentTime = 0;
+    audio.play().then(() => {
+      localStorage.setItem(MUSIC_KEY, 'on');
+      setPlaying(true);
+      stopTimer = setTimeout(() => {
+        audio.pause();
+        audio.currentTime = 0;
+        localStorage.setItem(MUSIC_KEY, 'off');
+        setPlaying(false);
+      }, 20000);
+    }).catch(() => {});
+  }
+
+  function stopSnippet() {
+    if (!audio) return;
+    clearTimeout(stopTimer);
+    audio.pause();
+    audio.currentTime = 0;
+    localStorage.setItem(MUSIC_KEY, 'off');
+    setPlaying(false);
+  }
+
+  musicBtn?.addEventListener('click', () => {
     if (audio.paused) {
-      audio.play().then(() => {
-        localStorage.setItem(MUSIC_KEY, 'on');
-        setPlaying(true);
-      }).catch(() => {});
+      playSnippet();
     } else {
-      audio.pause();
-      localStorage.setItem(MUSIC_KEY, 'off');
-      setPlaying(false);
+      stopSnippet();
     }
   });
 
   if (audio && localStorage.getItem(MUSIC_KEY) === 'on') {
-    audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+    playSnippet();
   }
 </script>
