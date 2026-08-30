@@ -360,14 +360,13 @@ const sections = [
     letter-spacing: 0.03em;
   }
   .founder-son-pair {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 24px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
   .founder-son-img {
-    width: 160px;
-    height: 160px;
+    width: 100%;
+    aspect-ratio: 1;
     object-fit: cover;
     border: 3px solid var(--red);
   }
