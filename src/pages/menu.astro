@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Navbar from '../components/Navbar.astro';
-import Footer from '../components/Footer.astro';
 ---
 
 <Base
@@ -31,20 +30,27 @@ import Footer from '../components/Footer.astro';
 
     <div class="flip-nav" id="flip-nav" style="display:none"></div>
   </main>
-  <Footer />
 </Base>
 
 <style>
   :global(html) {
     scrollbar-width: none;
+    overflow: hidden;
   }
   :global(html)::-webkit-scrollbar {
     display: none;
   }
+  :global(body) {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
 
   .menu-flip-page {
-    height: 100vh;
-    height: 100svh;
+    flex: 1;
+    min-height: 0;
     background: var(--linen);
     display: flex;
     flex-direction: column;
