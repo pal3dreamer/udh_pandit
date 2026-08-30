@@ -35,6 +35,13 @@ import Footer from '../components/Footer.astro';
 </Base>
 
 <style>
+  :global(html) {
+    scrollbar-width: none;
+  }
+  :global(html)::-webkit-scrollbar {
+    display: none;
+  }
+
   .menu-flip-page {
     height: 100vh;
     height: 100svh;
