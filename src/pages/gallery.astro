@@ -177,6 +177,7 @@ const sections = [
               <>
                 {section.id === 'staff' && (
                   <div class="founder-son">
+                    <h2 class="founder-son-heading">Founder &amp; Son</h2>
                     <div class="founder-son-pair">
                       <div class="founder-son-item">
                         <img src="/assets/staff/1.png" alt="Founder" class="founder-son-img" />
@@ -354,6 +355,16 @@ const sections = [
 
   .founder-son {
     margin-bottom: 28px;
+    text-align: center;
+  }
+  .founder-son-heading {
+    font-family: 'Comic Neue', cursive, var(--font);
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 16px;
+    letter-spacing: 0.03em;
+    transform: rotate(-2deg);
   }
   .founder-son-pair {
     display: flex;
@@ -371,7 +382,6 @@ const sections = [
     width: 120px;
     height: 120px;
     object-fit: cover;
-    border-radius: 50%;
     border: 3px solid var(--red);
   }
   .founder-son-label {
