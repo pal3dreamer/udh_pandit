@@ -56,25 +56,24 @@ const sections = [
     id: 'staff',
     label: 'Staff',
     photos: [
-      photo('Staff 1', '/assets/staff/1.png'),
-      photo('Staff 2', '/assets/staff/2.png'),
-      photo('Staff 3', '/assets/staff/3.png'),
-      photo('Staff 4', '/assets/staff/4.png'),
-      photo('Staff 5', '/assets/staff/5.png'),
-      photo('Staff 6', '/assets/staff/7.png'),
-      photo('Staff 7', '/assets/staff/9.png'),
-      photo('Staff 8', '/assets/staff/10.png'),
-      photo('Staff 9', '/assets/staff/11.png'),
-      photo('Staff 10', '/assets/staff/12.png'),
-      photo('Staff 11', '/assets/staff/13.png'),
-      photo('Staff 12', '/assets/staff/14.png'),
-      photo('Staff 13', '/assets/staff/15.png'),
-      photo('Staff 14', '/assets/staff/16.png'),
-      photo('Staff 15', '/assets/staff/17.png'),
-      photo('Staff 16', '/assets/staff/18.png'),
-      photo('Staff 17', '/assets/staff/19.png'),
-      photo('Staff 18', '/assets/staff/20.png'),
-      photo('Staff 19', '/assets/staff/21.png'),
+      photo('Staff 1', '/assets/staff/2.png'),
+      photo('Staff 2', '/assets/staff/3.png'),
+      photo('Staff 3', '/assets/staff/4.png'),
+      photo('Staff 4', '/assets/staff/5.png'),
+      photo('Staff 5', '/assets/staff/7.png'),
+      photo('Staff 6', '/assets/staff/9.png'),
+      photo('Staff 7', '/assets/staff/10.png'),
+      photo('Staff 8', '/assets/staff/11.png'),
+      photo('Staff 9', '/assets/staff/12.png'),
+      photo('Staff 10', '/assets/staff/13.png'),
+      photo('Staff 11', '/assets/staff/14.png'),
+      photo('Staff 12', '/assets/staff/15.png'),
+      photo('Staff 13', '/assets/staff/16.png'),
+      photo('Staff 14', '/assets/staff/17.png'),
+      photo('Staff 15', '/assets/staff/18.png'),
+      photo('Staff 16', '/assets/staff/19.png'),
+      photo('Staff 17', '/assets/staff/20.png'),
+      photo('Staff 18', '/assets/staff/21.png'),
     ],
   },
   {
@@ -175,6 +174,21 @@ const sections = [
                 </div>
               ))
             ) : (
+              <>
+                {section.id === 'staff' && (
+                  <div class="founder-son">
+                    <div class="founder-son-pair">
+                      <div class="founder-son-item">
+                        <img src="/assets/staff/1.png" alt="Founder" class="founder-son-img" />
+                        <span class="founder-son-label">The Founder</span>
+                      </div>
+                      <div class="founder-son-item">
+                        <img src="/assets/staff/son.png" alt="Son" class="founder-son-img" />
+                        <span class="founder-son-label">The Son</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
               <div class="gallery-grid">
                 {section.photos.map((item) => (
                   <div class="gallery-item">
@@ -194,6 +208,7 @@ const sections = [
                   </div>
                 ))}
               </div>
+              </>
             )}
           </div>
         ))}
@@ -335,6 +350,37 @@ const sections = [
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
+  }
+
+  .founder-son {
+    margin-bottom: 28px;
+  }
+  .founder-son-pair {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .founder-son-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .founder-son-img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--red);
+  }
+  .founder-son-label {
+    font-family: var(--times);
+    font-size: clamp(14px, 3vw, 20px);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--red);
+    letter-spacing: 0.02em;
   }
 
   .gallery-category {
