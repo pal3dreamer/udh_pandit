@@ -179,14 +179,8 @@ const sections = [
                   <div class="founder-son">
                     <h2 class="founder-son-heading">Founder &amp; Son</h2>
                     <div class="founder-son-pair">
-                      <div class="founder-son-item">
-                        <img src="/assets/staff/1.png" alt="Founder" class="founder-son-img" />
-                        <span class="founder-son-label">The Founder</span>
-                      </div>
-                      <div class="founder-son-item">
-                        <img src="/assets/staff/son.png" alt="Son" class="founder-son-img" />
-                        <span class="founder-son-label">The Son</span>
-                      </div>
+                      <img src="/assets/staff/1.png" alt="Founder" class="founder-son-img" />
+                      <img src="/assets/staff/son.png" alt="Son" class="founder-son-img" />
                     </div>
                   </div>
                 )}
@@ -358,13 +352,12 @@ const sections = [
     text-align: center;
   }
   .founder-son-heading {
-    font-family: 'Comic Neue', cursive, var(--font);
-    font-size: clamp(24px, 5vw, 36px);
+    font-family: 'Caveat', cursive;
+    font-size: clamp(32px, 6vw, 48px);
     font-weight: 700;
     color: var(--red);
     margin-bottom: 16px;
     letter-spacing: 0.03em;
-    transform: rotate(-2deg);
   }
   .founder-son-pair {
     display: flex;
@@ -372,25 +365,11 @@ const sections = [
     align-items: flex-end;
     gap: 24px;
   }
-  .founder-son-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-  }
   .founder-son-img {
-    width: 120px;
-    height: 120px;
+    width: 160px;
+    height: 160px;
     object-fit: cover;
     border: 3px solid var(--red);
-  }
-  .founder-son-label {
-    font-family: var(--times);
-    font-size: clamp(14px, 3vw, 20px);
-    font-style: italic;
-    font-weight: 600;
-    color: var(--red);
-    letter-spacing: 0.02em;
   }
 
   .gallery-category {
