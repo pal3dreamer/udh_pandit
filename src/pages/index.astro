@@ -116,7 +116,7 @@ const steps = [
             </p>
           </div>
           <div class="about-img" data-reveal="right">
-            <video class="rickshaw-video" autoplay muted loop playsinline>
+            <video class="rickshaw-video" muted loop playsinline data-rickshaw-video>
               <source src="/assets/rickshaw_transparent.webm" type="video/webm" />
             </video>
           </div>
@@ -935,4 +935,20 @@ const steps = [
     btn.addEventListener('mouseenter', fire);
     btn.addEventListener('touchstart', fire, { passive: true });
   });
+</script>
+
+<script is:inline>
+  const rickshawVideo = document.querySelector('[data-rickshaw-video]');
+  if (rickshawVideo) {
+    const videoIo = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          rickshawVideo.play().catch(() => {});
+        } else {
+          rickshawVideo.pause();
+        }
+      }
+    }, { threshold: 0.1 });
+    videoIo.observe(rickshawVideo);
+  }
 </script>
