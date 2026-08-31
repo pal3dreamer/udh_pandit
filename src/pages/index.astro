@@ -4,11 +4,11 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 
 const steps = [
-  { speed: '1000ms', icon: '/assets/ref/steps-ghee.webp', alt: 'ghee', title: 'Serving since 1954 - longer than most alumni have been alive' },
-  { speed: '800ms', icon: '/assets/ref/steps-brass.webp', alt: 'brass', title: 'Student-priced meals - no bill shock ever' },
-  { speed: '1200ms', icon: '/assets/ref/steps-wheat.webp', alt: 'wheat', title: 'Meetha Samosa that started in 1975 - a campus legend' },
-  { speed: '400ms', icon: '/assets/ref/steps-water.webp', alt: 'water', title: 'Open from early morning till late evening, every day' },
-  { speed: '1600ms', icon: '/assets/ref/steps-salt.webp', alt: 'rock salt', title: 'The adda where papers were planned, debates were argued' },
+  { speed: '1000ms', icon: '/assets/ref/steps-ghee.png', alt: 'ghee', title: 'Serving since 1954 - longer than most alumni have been alive' },
+  { speed: '800ms', icon: '/assets/ref/steps-brass.png', alt: 'brass', title: 'Student-priced meals - no bill shock ever' },
+  { speed: '1200ms', icon: '/assets/ref/steps-wheat.png', alt: 'wheat', title: 'Meetha Samosa that started in 1975 - a campus legend' },
+  { speed: '400ms', icon: '/assets/ref/steps-water.png', alt: 'water', title: 'Open from early morning till late evening, every day' },
+  { speed: '1600ms', icon: '/assets/ref/steps-salt.png', alt: 'rock salt', title: 'The adda where papers were planned, debates were argued' },
 ];
 ---
 
@@ -54,7 +54,7 @@ const steps = [
         <span class="badge badge--seal badge--r19">UNI</span>
         <span class="badge badge--circle badge--r20">54</span>
       </div>
-      <img class="hero-img" src="/assets/hero_left.webp" alt="Pandit Ji Ki Canteen illustration" loading="eager" fetchpriority="high" decoding="async" width="1600" height="1200" />
+      <img class="hero-img" src="/assets/hero_left.png" alt="Pandit Ji Ki Canteen illustration" loading="eager" />
       <div class="hero-quote-wrap" data-reveal>
         <blockquote class="hero-quote">
           <span class="quote-mark quote-mark-open" aria-hidden="true">&ldquo;</span>
@@ -130,36 +130,27 @@ const steps = [
           <div class="menu-item-img">
             <img
               class="menu-food"
-              src="/assets/chowmein.webp"
+              src="/assets/chowmein.jpeg"
               loading="lazy"
-              decoding="async"
               alt="chowmein"
-              width="800"
-              height="800"
               data-aos="fade-right"
               data-aos-delay="0"
               data-aos-offset="200"
             />
             <img
               class="menu-samosa"
-              src="/assets/samosa-sweet.webp"
+              src="/assets/samosa-sweet.jpg"
               loading="lazy"
-              decoding="async"
               alt="meetha samosa"
-              width="600"
-              height="600"
               data-aos="fade-up"
               data-aos-delay="200"
               data-aos-offset="200"
             />
             <img
               class="menu-tea"
-              src="/assets/chai.webp"
+              src="/assets/chai.jpeg"
               loading="lazy"
-              decoding="async"
               alt="cutting chai"
-              width="600"
-              height="600"
               data-aos="fade-left"
               data-aos-delay="400"
               data-aos-offset="200"
@@ -197,7 +188,7 @@ const steps = [
           </div>
 
           <div class="horn">
-            <img class="horn-img" src="/assets/ref/horn-poster.webp" alt="Pandit Ji Ki Canteen" loading="lazy" decoding="async" width="400" height="400" />
+            <img class="horn-img" src="/assets/ref/horn-poster.png" alt="Pandit Ji Ki Canteen" loading="lazy" />
             <h4 class="horn-kicker">this is what makes</h4>
             <h3 class="horn-name">pandit ji&rsquo;s canteen</h3>
             <h6 class="horn-sub">so different from others</h6>
@@ -240,8 +231,17 @@ const steps = [
             </form>
           </div>
 
-          <div class="contact-map" data-reveal="right" data-lazy-map>
-            <div class="map-placeholder" style="width:100%;height:300px;background:var(--linen);display:flex;align-items:center;justify-content:center;color:var(--green-dark);font-size:14px;">Loading map…</div>
+          <div class="contact-map" data-reveal="right">
+            <iframe
+              title="Map to Pandit Ji Ki Canteen, Gwyer Hall, DU North Campus"
+              src="https://www.google.com/maps?q=Gwyer+Hall,+University+of+Delhi,+New+Delhi&output=embed"
+              width="100%"
+              height="300"
+              style="border: 0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
           </div>
         </div>
       </div>
@@ -953,32 +953,5 @@ const steps = [
       }
     }, { threshold: 0.1 });
     videoIo.observe(rickshawVideo);
-  }
-</script>
-
-<script is:inline>
-  // Lazy-load Google Maps when contact section scrolls into view
-  const mapContainer = document.querySelector('[data-lazy-map]');
-  if (mapContainer) {
-    const mapIo = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          const iframe = document.createElement('iframe');
-          iframe.title = 'Map to Pandit Ji Ki Canteen, Gwyer Hall, DU North Campus';
-          iframe.src = 'https://www.google.com/maps?q=Gwyer+Hall,+University+of+Delhi,+New+Delhi&output=embed';
-          iframe.width = '100%';
-          iframe.height = '300';
-          iframe.style.border = '0';
-          iframe.setAttribute('loading', 'lazy');
-          iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
-          iframe.setAttribute('allowfullscreen', '');
-          iframe.style.display = 'block';
-          mapContainer.innerHTML = '';
-          mapContainer.appendChild(iframe);
-          mapIo.disconnect();
-        }
-      }
-    }, { rootMargin: '200px' });
-    mapIo.observe(mapContainer);
   }
 </script>
