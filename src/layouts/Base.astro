@@ -31,15 +31,28 @@ const {
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>{title}</title>
-    <link rel="icon" type="image/png" href="/assets/logo.png" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://www.google.com" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/hero_left.webp"
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;1,400;1,600&family=Caveat:wght@700&family=Noto+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
-    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;1,400;1,600&family=Caveat:wght@700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@marqueefy/marqueefy@1.0.3/dist/css/marqueefy.min.css" />
+    <style>
+      /* Inlined minimal AOS CSS to avoid render-blocking CDN request */
+      [data-aos]{opacity:0;transition-property:transform,opacity}[data-aos].aos-animate{opacity:1}[data-aos=fade-right]{transform:translateX(-100px)}[data-aos=fade-right].aos-animate{transform:translateX(0)}[data-aos=fade-up]{transform:translateY(100px)}[data-aos=fade-up].aos-animate{transform:translateY(0)}[data-aos=fade-left]{transform:translateX(100px)}[data-aos=fade-left].aos-animate{transform:translateX(0)}
+    </style>
     <style is:global>
       :root {
         --red: #980404;
@@ -187,13 +200,14 @@ const {
   </head>
   <body>
     <slot />
-    <script is:inline src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-    <script is:inline src="https://cdn.jsdelivr.net/npm/@marqueefy/marqueefy@1.0.3/dist/js/marqueefy.min.js"></script>
-    <script is:inline src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
-    <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script is:inline src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+    <script is:inline src="https://cdn.jsdelivr.net/npm/@marqueefy/marqueefy@1.0.3/dist/js/marqueefy.min.js" defer></script>
+    <script is:inline src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js" defer></script>
     <script is:inline>
-      AOS.init({ once: true, duration: 800 });
-      marqueefy.init();
+      document.addEventListener('DOMContentLoaded', function() {
+        if (typeof AOS !== 'undefined') AOS.init({ once: true, duration: 800 });
+        if (typeof marqueefy !== 'undefined') marqueefy.init();
+      });
     </script>
     <script is:inline>
   const io = new IntersectionObserver(
