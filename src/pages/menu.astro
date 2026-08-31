@@ -18,17 +18,18 @@ import Navbar from '../components/Navbar.astro';
     </div>
 
     <div class="flipbook-viewport" id="viewport" style="display:none">
+      <button class="flip-btn flip-btn--left" id="prev" aria-label="Previous">&lsaquo;</button>
       <div class="flipbook-wrap">
         <div class="flipbook" id="flipbook"></div>
-        <div class="flip-nav-inline">
-          <button class="flip-btn" id="prev" aria-label="Previous">&larr;</button>
+        <div class="flip-nav-bottom">
+          <button class="flip-btn-bottom" id="prevBottom" aria-label="Previous">&larr;</button>
           <span class="flip-counter" id="counter">&mdash;</span>
-          <button class="flip-btn" id="next" aria-label="Next">&rarr;</button>
+          <button class="flip-btn-bottom" id="nextBottom" aria-label="Next">&rarr;</button>
         </div>
       </div>
+      <button class="flip-btn flip-btn--right" id="next" aria-label="Next">&rsaquo;</button>
     </div>
 
-    <div class="flip-nav" id="flip-nav" style="display:none"></div>
   </main>
 </Base>
 
@@ -91,7 +92,8 @@ import Navbar from '../components/Navbar.astro';
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px 0 0;
+    position: relative;
+    padding: 20px 0 50px;
   }
 
   .flipbook-wrap {
@@ -101,22 +103,39 @@ import Navbar from '../components/Navbar.astro';
     gap: 12px;
   }
 
-  .flip-nav-inline {
+  .flipbook {
+    box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+  }
+
+  .flip-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    display: grid; place-items: center;
+    border: none;
+    background: rgba(0,0,0,0.04);
+    color: var(--black);
+    font-size: 26px; font-weight: 300;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, opacity 0.2s;
+    z-index: 10;
+    line-height: 1;
+    padding: 0;
+  }
+  .flip-btn:hover:not(:disabled) { background: var(--green); color: var(--white); }
+  .flip-btn:disabled { opacity: 0.1; cursor: default; }
+  .flip-btn--left { border-radius: 0 4px 4px 0; }
+  .flip-btn--right { border-radius: 4px 0 0 4px; }
+
+  .flip-nav-bottom {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 20px;
   }
 
-  .flipbook {
-    box-shadow: 0 4px 30px rgba(0,0,0,0.15);
-  }
-
-  .flip-nav {
-    display: none;
-  }
-
-  .flip-btn {
+  .flip-btn-bottom {
     width: 44px; height: 44px;
     display: grid; place-items: center;
     border: 2px solid var(--black);
@@ -127,8 +146,8 @@ import Navbar from '../components/Navbar.astro';
     transition: background 0.15s, color 0.15s;
     flex-shrink: 0;
   }
-  .flip-btn:hover:not(:disabled) { background: var(--green); color: var(--white); border-color: var(--green); }
-  .flip-btn:disabled { opacity: 0.3; cursor: default; }
+  .flip-btn-bottom:hover:not(:disabled) { background: var(--green); color: var(--white); border-color: var(--green); }
+  .flip-btn-bottom:disabled { opacity: 0.3; cursor: default; }
 
   .flip-counter {
     font-family: var(--times);
@@ -136,6 +155,11 @@ import Navbar from '../components/Navbar.astro';
     letter-spacing: 0.1em;
     min-width: 80px;
     text-align: center;
+  }
+
+  @media (max-width: 599px) {
+    .flipbook-viewport { padding: 10px 0 50px; }
+    .flip-btn { width: 6px; font-size: 18px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -165,9 +189,10 @@ import Navbar from '../components/Navbar.astro';
     var flipbookEl = document.getElementById('flipbook');
     var loader = document.getElementById('loader');
     var viewport = document.getElementById('viewport');
-    var flipNav = document.getElementById('flip-nav');
     var prevBtn = document.getElementById('prev');
     var nextBtn = document.getElementById('next');
+    var prevBottom = document.getElementById('prevBottom');
+    var nextBottom = document.getElementById('nextBottom');
     var counter = document.getElementById('counter');
 
     var flipbook = null;
@@ -203,6 +228,8 @@ import Navbar from '../components/Navbar.astro';
       counter.textContent = (p + 1) + ' / ' + total;
       prevBtn.disabled = p <= 0;
       nextBtn.disabled = p >= total - 1;
+      prevBottom.disabled = p <= 0;
+      nextBottom.disabled = p >= total - 1;
       if (!isMobile()) {
         if (p === 0) {
           flipbookEl.style.marginLeft = '-' + dims.pageW + 'px';
@@ -214,6 +241,22 @@ import Navbar from '../components/Navbar.astro';
       } else {
         flipbookEl.style.marginLeft = '0px';
       }
+      positionButtons();
+    }
+
+    function positionButtons() {
+      var rect = flipbookEl.getBoundingClientRect();
+      var vpRect = viewport.getBoundingClientRect();
+      var left = rect.left - vpRect.left;
+      var right = vpRect.right - rect.right;
+      var top = rect.top - vpRect.top;
+      var h = rect.height;
+      prevBtn.style.left = left + 'px';
+      prevBtn.style.top = (top + h / 2) + 'px';
+      prevBtn.style.height = h + 'px';
+      nextBtn.style.right = right + 'px';
+      nextBtn.style.top = (top + h / 2) + 'px';
+      nextBtn.style.height = h + 'px';
     }
 
     function buildBook() {
@@ -266,12 +309,12 @@ import Navbar from '../components/Navbar.astro';
       flipbook.loadFromHTML(flipbookEl.querySelectorAll('.flip-page'));
 
       flipbook.on('flip', function () { updateNav(); });
-      flipbook.on('changeState', function () { updateNav(); });
+      flipbook.on('changeState', function () { updateNav(); positionButtons(); });
 
       updateNav();
       loader.classList.add('hidden');
       viewport.style.display = '';
-      flipNav.style.display = '';
+      requestAnimationFrame(positionButtons);
     }
 
     prevBtn.addEventListener('click', function () {
@@ -279,6 +322,14 @@ import Navbar from '../components/Navbar.astro';
     });
 
     nextBtn.addEventListener('click', function () {
+      if (flipbook) flipbook.flipNext();
+    });
+
+    prevBottom.addEventListener('click', function () {
+      if (flipbook) flipbook.flipPrev();
+    });
+
+    nextBottom.addEventListener('click', function () {
       if (flipbook) flipbook.flipNext();
     });
 
@@ -299,7 +350,7 @@ import Navbar from '../components/Navbar.astro';
     var resizeTimer;
     window.addEventListener('resize', function () {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(buildBook, 300);
+      resizeTimer = setTimeout(function () { buildBook(); }, 300);
     });
 
     init();

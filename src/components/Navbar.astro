@@ -48,7 +48,7 @@ const anchor = (id) => (pathname === '/' ? `#${id}` : `/#${id}`);
         </button>
       </div>
 
-      <audio id="bg-music" src="/assets/audio/ylang-ylang.mp3" preload="auto" playsinline></audio>
+      <audio id="bg-music" src="/assets/audio/youtube-song.mp3" preload="auto" playsinline loop></audio>
     </div>
   </nav>
   </header>
@@ -256,7 +256,6 @@ const anchor = (id) => (pathname === '/' ? `#${id}` : `/#${id}`);
   const audio = document.getElementById('bg-music');
   const musicBtn = document.querySelector('[data-music-toggle]');
   const MUSIC_KEY = 'pj-music';
-  let stopTimer = null;
 
   function setPlaying(playing) {
     musicBtn?.classList.toggle('is-playing', playing);
@@ -266,23 +265,15 @@ const anchor = (id) => (pathname === '/' ? `#${id}` : `/#${id}`);
 
   function playSnippet() {
     if (!audio) return;
-    clearTimeout(stopTimer);
     audio.currentTime = 0;
     audio.play().then(() => {
       localStorage.setItem(MUSIC_KEY, 'on');
       setPlaying(true);
-      stopTimer = setTimeout(() => {
-        audio.pause();
-        audio.currentTime = 0;
-        localStorage.setItem(MUSIC_KEY, 'off');
-        setPlaying(false);
-      }, 20000);
     }).catch(() => {});
   }
 
   function stopSnippet() {
     if (!audio) return;
-    clearTimeout(stopTimer);
     audio.pause();
     audio.currentTime = 0;
     localStorage.setItem(MUSIC_KEY, 'off');

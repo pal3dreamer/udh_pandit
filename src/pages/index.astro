@@ -61,6 +61,7 @@ const steps = [
           <span class="typewriter">Yahan ka samosa<br />tumse zyada senior hai.</span><span class="quote-mark" aria-hidden="true">&rdquo;</span>
         </blockquote>
         <p class="quote-attribution">&mdash; Pandit Ji&rsquo;s Canteen, Est. 1954</p>
+        <a class="hero-menu-dots" href="/menu/">see the menu &rarr;</a>
       </div>
     </section>
 
@@ -308,6 +309,24 @@ const steps = [
     opacity: 0;
     animation: fadeIn 0.5s ease 3s forwards;
   }
+
+  .hero-menu-dots {
+    display: none;
+    margin-top: 20px;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--red);
+    text-decoration: none;
+    border: 3px dotted var(--red);
+    border-radius: 30px;
+    padding: 10px 24px;
+    text-align: center;
+    transition: background 0.2s, color 0.2s;
+    width: fit-content;
+  }
+  .hero-menu-dots:hover { background: var(--red); color: var(--gold); }
+  html[data-device="mobile"] .hero-menu-dots { display: inline-block; }
 
   .typewriter {
     display: inline-block;
