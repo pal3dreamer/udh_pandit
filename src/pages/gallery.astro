@@ -329,6 +329,11 @@ const sections = [
     .gallery-tabs::-webkit-scrollbar { display: none; }
     .gallery-tab { flex-shrink: 0; }
 
+    .gallery-category .gallery-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
     .gallery-category {
       margin-bottom: 36px;
       text-align: center;
@@ -353,13 +358,6 @@ const sections = [
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
-  }
-
-  @media (max-width: 599px) {
-    .gallery-grid {
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
   }
 
   .founder-son {
