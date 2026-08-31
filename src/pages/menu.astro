@@ -36,7 +36,7 @@ import Navbar from '../components/Navbar.astro';
 <style>
   :global(html) {
     scrollbar-width: none;
-    overflow: hidden;
+    overflow-x: hidden;
   }
   :global(html)::-webkit-scrollbar {
     display: none;
@@ -44,9 +44,9 @@ import Navbar from '../components/Navbar.astro';
   :global(body) {
     display: flex;
     flex-direction: column;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
   }
 
   .menu-flip-page {
@@ -55,7 +55,7 @@ import Navbar from '../components/Navbar.astro';
     background: var(--linen);
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow: visible;
   }
 
   .flipbook-loader {
@@ -94,6 +94,7 @@ import Navbar from '../components/Navbar.astro';
     justify-content: center;
     position: relative;
     padding: 20px 0 50px;
+    overflow: visible;
   }
 
   .flipbook-wrap {
@@ -105,6 +106,7 @@ import Navbar from '../components/Navbar.astro';
 
   .flipbook {
     box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+    will-change: transform;
   }
 
   .flip-btn {
@@ -158,7 +160,7 @@ import Navbar from '../components/Navbar.astro';
   }
 
   @media (max-width: 599px) {
-    .flipbook-viewport { padding: 10px 0 50px; }
+    .flipbook-viewport { padding: 10px 0 50px; overflow: visible; }
     .flip-btn { width: 6px; font-size: 18px; }
   }
 
@@ -314,7 +316,7 @@ import Navbar from '../components/Navbar.astro';
       updateNav();
       loader.classList.add('hidden');
       viewport.style.display = '';
-      requestAnimationFrame(positionButtons);
+      setTimeout(positionButtons, 50);
     }
 
     prevBtn.addEventListener('click', function () {
@@ -341,16 +343,28 @@ import Navbar from '../components/Navbar.astro';
 
     function init() {
       if (typeof St === 'undefined' || !St.PageFlip) {
+        if (Date.now() - startTime > 8000) {
+          loader.classList.add('hidden');
+          viewport.style.display = '';
+          return;
+        }
         setTimeout(init, 100);
         return;
       }
       buildBook();
     }
 
+    var startTime = Date.now();
     var resizeTimer;
+    var lastWidth = window.innerWidth;
     window.addEventListener('resize', function () {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () { buildBook(); }, 300);
+      resizeTimer = setTimeout(function () {
+        if (Math.abs(window.innerWidth - lastWidth) > 10) {
+          lastWidth = window.innerWidth;
+          buildBook();
+        }
+      }, 400);
     });
 
     init();
