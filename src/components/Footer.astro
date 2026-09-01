@@ -47,8 +47,21 @@ const email = 'panditjikicanteen@gmail.com';
   </section>
 
   <div class="footer-bar">
-    <div class="container">
+    <div class="container footer-bar-inner">
       <p>Copyright &copy; {year} Pandit Ji Ki Canteen &middot; All rights reserved</p>
+      <a href="https://www.instagram.com/panditjikicanteen/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Follow us on Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+      <a href="https://www.youtube.com/@panditJicanteen" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Subscribe on YouTube">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z" />
+          <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
     </div>
   </div>
 </footer>
@@ -132,6 +145,9 @@ const email = 'panditjikicanteen@gmail.com';
     font-size: 14px;
   }
   .footer-bar p { opacity: 0.95; }
+  .footer-bar-inner { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .social-link { color: var(--white); opacity: 0.9; transition: opacity 0.2s ease, transform 0.2s ease; display: inline-flex; }
+  .social-link:hover { opacity: 1; transform: scale(1.1); }
 
   .scroll-top {
     position: fixed;
