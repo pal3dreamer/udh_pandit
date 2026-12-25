@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 
-const photo = (label: string, src: string) => ({ label, src, title: label });
+const photo = (label: string, src: string) => ({ label, src, title: label, type: 'image' as const });
+const video = (label: string, src: string, poster?: string) => ({ label, src, poster, title: label, type: 'video' as const });
 
 const sections = [
   {
@@ -98,6 +99,19 @@ const sections = [
       photo('WhatsApp 3', '/assets/photos/wa-3.jpeg'),
     ],
   },
+  {
+    id: 'festivals',
+    label: 'Festivals',
+    categories: [
+      { title: 'Diwali', photos: [
+        photo('Diwali celebration 1', '/assets/diwali/diwali-1.jpeg'),
+        photo('Diwali celebration 2', '/assets/diwali/diwali-2.jpeg'),
+        photo('Diwali celebration 3', '/assets/diwali/diwali-3.jpeg'),
+        video('Diwali celebration video 1', '/assets/diwali/diwali-1.mp4', '/assets/diwali/diwali-1-poster.jpg'),
+        video('Diwali celebration video 2', '/assets/diwali/diwali-2.mp4', '/assets/diwali/diwali-2-poster.jpg'),
+      ]},
+    ],
+  },
 ];
 ---
 
@@ -159,19 +173,33 @@ const sections = [
                   <div class="gallery-grid">
                     {cat.photos.map((item) => (
                       <div class="gallery-item">
-                        <a href={item.src} class="gallery-link" data-gallery-lightbox>
-                          <img src={item.src} alt={item.label} class="gallery-img" loading="lazy" />
-                          <div class="gallery-overlay">
-                            <span class="gallery-icon">
-                              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                <line x1="11" y1="8" x2="11" y2="14"></line>
-                                <line x1="8" y1="11" x2="14" y2="11"></line>
-                              </svg>
-                            </span>
+                        {item.type === 'video' ? (
+                          <div class="gallery-media-frame">
+                            <video
+                              class="gallery-img gallery-video"
+                              src={item.src}
+                              poster={item.poster}
+                              controls
+                              playsinline
+                              preload="metadata"
+                              aria-label={item.label}
+                            ></video>
                           </div>
-                        </a>
+                        ) : (
+                          <a href={item.src} class="gallery-link" data-gallery-lightbox>
+                            <img src={item.src} alt={item.label} class="gallery-img" loading="lazy" />
+                            <div class="gallery-overlay">
+                              <span class="gallery-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                  <circle cx="11" cy="11" r="8"></circle>
+                                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg>
+                              </span>
+                            </div>
+                          </a>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -405,6 +433,13 @@ const sections = [
   .gallery-item {
     position: relative;
     overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: var(--black);
+  }
+
+  .gallery-media-frame {
+    width: 100%;
+    height: 100%;
   }
 
   .gallery-link {
@@ -421,6 +456,11 @@ const sections = [
     object-fit: cover;
     display: block;
     transition: transform 0.4s ease;
+  }
+
+  .gallery-video {
+    height: 100%;
+    object-fit: cover;
   }
 
   .gallery-link:hover .gallery-img,
